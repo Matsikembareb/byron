@@ -40,8 +40,9 @@ const facts = [
 const pageUrl = new URL(`/projects/${project.slug}`, SITE_URL).href;
 /** 1200×630 JPG made next to each screenshot (cover.webp → cover-og.jpg): LinkedIn and WhatsApp can't show WebP. */
 const shareImage = project.image?.replace(/\.webp$/, '-og.jpg');
+// A project with public code is SoftwareSourceCode (a kind of CreativeWork), the type that allows codeRepository.
 const work = {
-  '@type': 'CreativeWork',
+  '@type': project.repo ? 'SoftwareSourceCode' : 'CreativeWork',
   name: project.title,
   headline: project.h1,
   description: project.metaDescription,
