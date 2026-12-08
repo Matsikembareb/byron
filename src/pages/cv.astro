@@ -19,7 +19,7 @@ import {
 import { SITE_URL } from '../config.ts';
 
 const strip = (url: string) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-// Three projects keep it to one page. myPowervision is already the first Powervision bullet; PricePick is on the site.
+// Three projects keep it to one page. PricePick is on the site.
 const cvProjects = ['family-risk', 'flask-setup', 'cogniadapt']
   .map((slug) => PROJECTS.find((p) => p.slug === slug))
   .filter((p): p is (typeof PROJECTS)[number] => Boolean(p));

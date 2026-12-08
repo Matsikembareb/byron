@@ -63,6 +63,8 @@ export default defineConfig({
   redirects: {
     '/skills': '/qualifications',
     '/education': '/qualifications',
+    // myPowervision was removed from the site (8 Dec 2026); old links land on the project list.
+    '/projects/mypowervision': '/projects',
   },
   // Code blocks in both themes (WEBSITE_VISION.md §4): Shiki emits light colours inline plus
   // --shiki-dark variables, which src/styles/global.css switches to under data-theme="dark".

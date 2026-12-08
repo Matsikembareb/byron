@@ -7,8 +7,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import LiveCard from '../../components/LiveCard.astro';
 import { PROJECTS, PROFILE, LIVE_SYSTEMS } from '../../data.ts';
 
-// Live systems first, then the featured case studies as big tiles, then everything else as rows
-// (myPowervision keeps its case study page, linked from its row).
+// Live systems first, then the featured case studies as big tiles, then everything else as rows.
 const caseStudies = PROJECTS.filter((p) => p.caseStudy && p.featured);
 const shortCards = PROJECTS.filter((p) => !(p.caseStudy && p.featured));
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];

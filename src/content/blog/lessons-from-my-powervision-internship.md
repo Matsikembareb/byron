@@ -10,7 +10,7 @@ cover: /media/linkedin/lessons-from-my-powervision-internship.webp
 coverAlt: "Database schema for roles, permissions, users, staff and jobs in WWW SQL Designer, beside Flask-SQLAlchemy code for role-based access control"
 coverWidth: 800
 coverHeight: 450
-project: mypowervision
+project: flask-setup
 ---
 
 When I joined Powervision as an intern I expected to observe.

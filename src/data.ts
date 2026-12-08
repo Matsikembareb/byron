@@ -232,44 +232,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: 'mypowervision',
-    title: 'myPowervision',
-    h1: 'myPowervision: a Flask app for daily jobs and schedules',
-    tagline: 'Daily jobs and schedules, in one place',
-    summary:
-      'A web app built to help a team manage daily jobs and schedules. Built in Python and Flask during my IT internship at Powervision; not deployed.',
-    metaTitle: 'myPowervision: Flask Job Scheduling Web App – Case Study',
-    metaDescription:
-      'How I built myPowervision, a Python Flask web app for planning a team’s daily jobs and schedules, with a clean, simple interface.',
-    accent: '#1e5eff',
-    tileKind: 'Flask web app',
-    tileMeta: 'Flask · Powervision internship',
-    // Byron, 10 Nov 2026: never deployed. Don't describe it as used by staff.
-    status: 'Internship build, not deployed',
-    period: 'Sept – Oct 2025',
-    // Byron, 11 Nov 2026: a "More builds" row, not a big tile. The case study page stays.
-    featured: false,
-    caseStudy: true,
-    role: 'Developer, during my IT internship at Powervision',
-    stack: ['Python', 'Flask', 'Jinja', 'Bootstrap'],
-    // No url/repo: Powervision's internal tool (Byron, 10 Nov 2026). Screenshots are the proof here.
-    relatedPost: 'flask-vs-django-vs-fastapi',
-    blocks: [
-      {
-        h: 'What I built',
-        body: 'myPowervision is a Flask job scheduling app: a web app for managing a team’s daily jobs and schedules, designed to be clean and simple to use, so staff could see the day at a glance instead of piecing it together.',
-      },
-      {
-        h: 'Why Flask',
-        body: 'Flask was the framework I knew best at the time. With Jinja templates the whole app is server-rendered, with no front-end build step. If I started again today, I’d split it into a FastAPI back end and a React front end.',
-      },
-      {
-        h: 'My role',
-        body: 'I built the application during my IT internship at Powervision. It was not deployed.',
-      },
-    ],
-  },
-  {
     slug: 'pricepick',
     title: 'PricePick',
     h1: 'PricePick: a Python web scraping deal aggregator',
@@ -465,6 +427,10 @@ export const LIVE_SYSTEMS: LiveSystem[] = [
   },
 ];
 
+/** Byron's own projects that are live online: the homepage strip shows them after LIVE_SYSTEMS,
+ *  linking to their case study (Byron, 8 Dec 2026). Images: /images/live/<slug>.webp + -600. */
+export const LIVE_PROJECTS = ['family-risk'];
+
 // ─── Home page proof strip ───────────────────────────────────────────────────
 // Defined after PROJECTS so the count is derived, never hand-maintained.
 
@@ -472,7 +438,7 @@ export const PROOF = [
   { k: '21', v: 'A-Level points, 5 subjects' },
   // +1: the custom software Byron builds for Die Deutsche Schule, which isn't shown publicly
   // (Byron, 8 Dec 2026: mention it only in general terms, no details).
-  { k: String(LIVE_SYSTEMS.length + 1), v: 'Live systems I’ve worked on' },
+  { k: String(LIVE_SYSTEMS.length + LIVE_PROJECTS.length + 1), v: 'Live systems I’ve worked on' },
   { k: String(PROJECTS.length), v: 'Projects, web & mobile' },
   { k: '2', v: 'Languages: Shona & English' },
 ];
@@ -505,6 +471,7 @@ export const EXPERIENCE: Role[] = [
     period: 'June 2026 – Aug 2026',
     current: false,
     bullets: [
+      'Worked on more than three live systems, including Muzukuru, The Live Streaming Company and Chema.',
       'Engineered responsive image galleries, administrative moderation queues and interactive data tables across client and management portals.',
       'Implemented client-side WebP compression and resolved live-stream comment buffering bottlenecks, cutting storage use and speeding up page loads.',
       'Designed full-stack issue-tracking modules with priority tagging, automated status alerts, pagination and multi-state filtering.',
@@ -519,7 +486,6 @@ export const EXPERIENCE: Role[] = [
     period: 'July 2025 – June 2026',
     current: false,
     bullets: [
-      'Built myPowervision, a Python Flask prototype for managing daily jobs and schedules through a clean, simple interface.',
       'Engineered and maintained internal web applications, building responsive user interfaces and secure RESTful backend services.',
       'Developed automated scripts and data workflows to streamline daily operations and remove manual reporting bottlenecks.',
       'Implemented automated data tracking and formula-driven dashboard tools to improve operational visibility across teams.',
@@ -686,9 +652,9 @@ export const HOME = {
   availability: 'Open to roles in Zimbabwe & remote, freelance work & partners',
   /** Shown only when public/cv.pdf exists. */
   cvPath: '/cv.pdf',
-  /** Above the services: the live systems (LIVE_SYSTEMS), each opening the real site. */
+  /** Above the services: the live systems (LIVE_SYSTEMS, then LIVE_PROJECTS), sliding when they don't fit. */
   live: { eyebrow: 'Live systems I’ve worked on' },
-  // Byron, 11 Nov 2026: most relevant first; myPowervision moved to More builds on /projects.
+  // Byron, 11 Nov 2026: most relevant first. myPowervision removed from the site (Byron, 8 Dec 2026).
   // Byron, 11 Nov 2026: the HIT 400 capstone replaces Word Evangelism, and leads.
   selected: ['family-risk', 'flask-setup', 'pricepick', 'cogniadapt'],
   // Byron, 10 Nov 2026: the services he offers, plus his goal of starting a company.

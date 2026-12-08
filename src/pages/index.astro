@@ -11,11 +11,31 @@ import PostCard from '../components/PostCard.astro';
 import Stats from '../components/Stats.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { SITE } from '../config.ts';
-import { HOME, PROJECTS, LIVE_SYSTEMS, EXPERIENCE, LEADERSHIP, REFEREES, yearRange } from '../data.ts';
+import { HOME, PROJECTS, LIVE_SYSTEMS, LIVE_PROJECTS, EXPERIENCE, LEADERSHIP, REFEREES, yearRange } from '../data.ts';
 import { getPublishedPosts } from '../lib/blog.ts';
 
 const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const selected = HOME.selected.map(bySlug);
+const host = (url: string) => new URL(url).host;
+// The live sites open the real site; Byron's own live projects open their case study.
+const liveTiles = [
+  ...LIVE_SYSTEMS.map((s) => ({
+    image: s.slug,
+    name: s.name,
+    meta: `${s.kind} · ${host(s.url)}`,
+    href: s.url,
+    alt: `Home page of ${s.name} (${host(s.url)})`,
+    external: true,
+  })),
+  ...LIVE_PROJECTS.map(bySlug).map((p) => ({
+    image: p.slug,
+    name: p.title,
+    meta: `${p.tileKind} · case study`,
+    href: `/projects/${p.slug}`,
+    alt: `${p.title}: the patient list of the live research prototype, with fictional patients`,
+    external: false,
+  })),
+];
 const hasCv = fs.existsSync(path.join(process.cwd(), 'public', HOME.cvPath));
 const posts = (await getPublishedPosts()).slice(0, 3);
 const quoted = REFEREES.find((r) => r.quote);
@@ -55,14 +75,25 @@ const rows = [
     </div>
   </section>
 
-  <!-- Live systems strip (full width): each tile opens the real site -->
-  <section aria-labelledby="live-h">
+  <!-- Live systems strip (full width): four tiles across on a laptop, two on a tablet, one and a
+       bit on a phone. Tiles that don't fit slide in: swipe or arrows, plus a slow auto-advance. -->
+  <section aria-labelledby="live-h" data-live>
     <div class="wrap mb-6 flex items-end justify-between gap-6">
       <h2 id="live-h" class="eyebrow">{HOME.live.eyebrow}</h2>
-      <a href="/projects#live" class="link-arrow">about them <Icon name="arrow-right" size={14} /></a>
+      <div class="flex shrink-0 items-center gap-5">
+        <a href="/projects#live" class="link-arrow whitespace-nowrap">about them <Icon name="arrow-right" size={14} /></a>
+        <div class="live-nav hidden items-center gap-2" data-live-nav>
+          <button type="button" class="live-btn" data-live-prev aria-label="Show previous systems" aria-controls="live-track">
+            <Icon name="chevron-left" size={18} />
+          </button>
+          <button type="button" class="live-btn" data-live-next aria-label="Show more systems" aria-controls="live-track">
+            <Icon name="chevron-right" size={18} />
+          </button>
+        </div>
+      </div>
     </div>
-    <ul class="px-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      {LIVE_SYSTEMS.map((s) => <li><LiveTile system={s} /></li>)}
+    <ul id="live-track" class="live-track px-4 flex gap-4" data-live-track>
+      {liveTiles.map((t) => <li class="live-item"><LiveTile {...t} /></li>)}
     </ul>
   </section>
 
@@ -132,3 +163,90 @@ const rows = [
 
   <CtaBand />
 </Base>
+
+<style>
+  /* Live systems strip: a row that scrolls sideways, snapping tile by tile. */
+  .live-track {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1rem;
+    overscroll-behavior-x: contain;
+  }
+  /* With JavaScript the arrows take over, so the scrollbar can go; without it, it stays. */
+  :global(html.js) .live-track { scrollbar-width: none; }
+  :global(html.js) .live-track::-webkit-scrollbar { display: none; }
+  .live-item { flex: 0 0 85%; scroll-snap-align: start; }
+  @media (min-width: 640px) { .live-item { flex-basis: calc((100% - 1rem) / 2); } }
+  @media (min-width: 1024px) { .live-item { flex-basis: calc((100% - 3rem) / 4); } }
+
+  /* Phones swipe (the next tile peeks in), so the arrows only show from tablet width up. */
+  @media (max-width: 639px) { .live-nav { display: none !important; } }
+
+  .live-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    background: var(--bg);
+    color: var(--text);
+    transition: border-color .15s ease, opacity .15s ease;
+  }
+  .live-btn:hover:not(:disabled) { border-color: var(--text); }
+  .live-btn:disabled { opacity: .35; cursor: default; }
+</style>
+
+<script>
+  // Live systems strip: show the arrows only when some tiles don't fit, and move on one tile
+  // every 5 seconds (looping). Auto-advance pauses while the strip is hovered, focused or off
+  // screen, stops for good once the visitor uses the arrows or swipes, and never runs for
+  // people who ask for reduced motion.
+  const root = document.querySelector<HTMLElement>('[data-live]');
+  const track = root?.querySelector<HTMLElement>('[data-live-track]');
+  if (root && track) {
+    const nav = root.querySelector<HTMLElement>('[data-live-nav]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-live-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-live-next]')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const behavior = (): ScrollBehavior => (reduce.matches ? 'auto' : 'smooth');
+    const max = () => track.scrollWidth - track.clientWidth;
+    const step = () => {
+      const [a, b] = track.children as HTMLCollectionOf<HTMLElement>;
+      return b ? b.offsetLeft - a.offsetLeft : track.clientWidth;
+    };
+    const go = (dir: 1 | -1) => track.scrollBy({ left: dir * step(), behavior: behavior() });
+
+    const update = () => {
+      const slides = max() > 2;
+      nav.classList.toggle('hidden', !slides);
+      nav.classList.toggle('flex', slides);
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max() - 2;
+    };
+
+    let auto = !reduce.matches;
+    let paused = false;
+    let onScreen = false;
+    const stop = () => { auto = false; };
+    window.setInterval(() => {
+      if (!auto || paused || !onScreen || document.hidden || max() <= 2) return;
+      if (track.scrollLeft >= max() - 2) track.scrollTo({ left: 0, behavior: behavior() });
+      else go(1);
+    }, 5000);
+
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.5 }).observe(track);
+    root.addEventListener('mouseenter', () => { paused = true; });
+    root.addEventListener('mouseleave', () => { paused = false; });
+    root.addEventListener('focusin', () => { paused = true; });
+    root.addEventListener('focusout', () => { paused = false; });
+    track.addEventListener('touchstart', stop, { passive: true });
+    track.addEventListener('wheel', (e) => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) stop(); }, { passive: true });
+    prev.addEventListener('click', () => { stop(); go(-1); });
+    next.addEventListener('click', () => { stop(); go(1); });
+    reduce.addEventListener('change', () => { if (reduce.matches) stop(); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
