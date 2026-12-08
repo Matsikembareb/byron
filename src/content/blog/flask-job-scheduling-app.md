@@ -1,8 +1,7 @@
 ---
 title: "Build a job scheduling app with Flask, step by step"
-description: "A walkthrough of the pattern behind myPowervision."
+description: "A step-by-step walkthrough of a small Flask app for planning a team's daily jobs and schedules."
 category: python
-project: mypowervision
 queue: 4
 draft: true
 ---

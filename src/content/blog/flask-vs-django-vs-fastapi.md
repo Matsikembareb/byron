@@ -6,14 +6,15 @@ date: 2026-11-09
 category: python
 tags: [flask, django, fastapi]
 source: blog
-project: mypowervision
+updated: 2026-12-08
+project: cogniadapt
 ---
 
 If you're learning Python web development, one question comes up fast: which framework should you learn? For most people it comes down to Flask vs Django vs FastAPI. I've built with all three, and the honest answer is that it depends on what you're making. Here's how I choose.
 
 ## Flask: small, flexible and quick to start
 
-[Flask](https://flask.palletsprojects.com/) is a micro-framework. It gives you routing, request handling and Jinja templates, then lets you pick everything else, such as the database layer and login system. I built [myPowervision](/projects/mypowervision), a job and schedule manager, in Flask, for the simplest reason: it was the framework I knew best at the time. The trade-off: you make more decisions yourself, and a big Flask app needs discipline to stay organised.
+[Flask](https://flask.palletsprojects.com/) is a micro-framework. It gives you routing, request handling and Jinja templates, then lets you pick everything else, such as the database layer and login system. I built a job and schedule manager in Flask for the simplest reason: it was the framework I knew best at the time. The trade-off: you make more decisions yourself, and a big Flask app needs discipline to stay organised.
 
 ## Django: everything included
 
@@ -40,9 +41,9 @@ Under many simultaneous requests, FastAPI's async design usually wins. For most 
 - Building a large app with logins, content and an admin team? Choose Django.
 - Building an API for web and mobile apps? Choose FastAPI.
 
-## What I'd pick for myPowervision today
+## What I'd pick for a scheduling app today
 
-If I started myPowervision again, I wouldn't pick Flask. I'd build it with FastAPI and React: a FastAPI back end that serves the jobs and schedules as an API, and a separate React front end for the screens.
+If I were building a job scheduling app from scratch today, I wouldn't pick Flask. I'd build it with FastAPI and React: a FastAPI back end that serves the jobs and schedules as an API, and a separate React front end for the screens.
 
 That split gives a scheduling tool three things:
 
@@ -50,6 +51,6 @@ That split gives a scheduling tool three things:
 - **A livelier interface.** A React front end can update a schedule on screen without reloading the whole page.
 - **Room to grow.** The same API could later serve a mobile app without rewriting the back end.
 
-That isn't a verdict against Flask. Knowing one framework well is how I got myPowervision built in the first place. FastAPI is simply what I'd reach for now that I've used it for CogniAdapt. The [case study](/projects/mypowervision) has the rest of the story.
+That isn't a verdict against Flask. Knowing one framework well is what gets anything shipped. FastAPI is simply what I'd reach for now that I've used it for [CogniAdapt](/projects/cogniadapt).
 
 Which framework did you start with? Tell me on [LinkedIn](https://www.linkedin.com/in/byronmatsikembare), and see my [projects](/projects) for these frameworks in action.
