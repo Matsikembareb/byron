@@ -21,7 +21,7 @@ export const PROFILE = {
   showPhone: true,
   /** Byron, 11 Nov 2026: the number takes WhatsApp too, so a WhatsApp link sits next to it. */
   whatsapp: true,
-  bio: "I'm an IT systems developer at Die Deutsche Schule Harare, where I built and run DDSops360, the school's operations platform. I work in Flask, Django, FastAPI and React, and I'm studying Computer Science at HIT.",
+  bio: "I'm an IT systems developer at Die Deutsche Schule Harare, where I build custom software for the school. I work in Flask, Django, FastAPI and React, and I'm studying Computer Science at HIT.",
   /** Cropped from the LinkedIn profile photo, 415x533, EXIF stripped. */
   portrait: '/images/byron-matsikembare-python-developer.webp',
   portraitAlt: 'Byron Matsikembare, Python full-stack developer in Harare',
@@ -470,7 +470,8 @@ export const LIVE_SYSTEMS: LiveSystem[] = [
 
 export const PROOF = [
   { k: '21', v: 'A-Level points, 5 subjects' },
-  // +1: DDSops360, the school's internal platform, which isn't listed publicly.
+  // +1: the custom software Byron builds for Die Deutsche Schule, which isn't shown publicly
+  // (Byron, 8 Dec 2026: mention it only in general terms, no details).
   { k: String(LIVE_SYSTEMS.length + 1), v: 'Live systems I’ve worked on' },
   { k: String(PROJECTS.length), v: 'Projects, web & mobile' },
   { k: '2', v: 'Languages: Shona & English' },
@@ -494,11 +495,8 @@ export const EXPERIENCE: Role[] = [
     period: 'Sept 2026 – present',
     current: true,
     bullets: [
-      "Built and run DDSops360, the school's operations platform, live in production across its Harare and Bulawayo campuses.",
-      'Designed a 14-module Flask and SQLAlchemy backend with a React, Vite and TanStack Query front end, covering enrolment, classes, library lending, staff, reporting and campus access.',
-      'Implemented QR badge verification for event and gate scanning, with role-based accounts so security staff get scan-only access.',
-      'Automated student ID and library card generation as print-ready PDFs, replacing a manual process.',
-      'Set up continuous integration with GitHub Actions, containerised the stack with Docker and scheduled nightly off-site backups.',
+      'Build and run custom software for the school.',
+      'Contributed to the school’s public website.',
     ],
   },
   {
@@ -684,7 +682,7 @@ export const HOME = {
   headline: 'I build minimal, functional web apps with Python and React, for',
   headlineEmphasis: 'real problems in Zimbabwe',
   /** Not in the Figma frame: added because the current role must appear in the hero. */
-  currentRole: "IT systems developer at Die Deutsche Schule Harare, where I built and run DDSops360.",
+  currentRole: "IT systems developer at Die Deutsche Schule Harare, where I build custom software for the school.",
   availability: 'Open to roles in Zimbabwe & remote, freelance work & partners',
   /** Shown only when public/cv.pdf exists. */
   cvPath: '/cv.pdf',
@@ -696,10 +694,10 @@ export const HOME = {
   // Byron, 10 Nov 2026: the services he offers, plus his goal of starting a company.
   services: {
     eyebrow: 'Services',
-    heading: 'From a wedding invite to a school’s operations platform',
+    heading: 'From a wedding invite to custom software',
     items: [
       { icon: 'globe', h: 'Websites', body: 'Fast, mobile-friendly sites for businesses, ministries and individuals.' },
-      { icon: 'blocks', h: 'Custom software', body: 'Web apps built around how you already work, like the platform I run for a school.' },
+      { icon: 'blocks', h: 'Custom software', body: 'Web apps built around how you already work, like the software I build for a school.' },
       { icon: 'calendar-heart', h: 'Invites & voting', body: 'Web-based wedding invitations, online voting and similar sites for events.' },
       { icon: 'lightbulb', h: 'Consulting', body: 'Advice on choosing a stack, planning a system or improving the one you have.' },
       { icon: 'life-buoy', h: 'Project assistance', body: 'An extra pair of hands to get a software project unstuck and shipped.' },
