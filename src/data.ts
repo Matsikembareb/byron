@@ -605,7 +605,7 @@ export const REFEREES = [
     quote: '',
   },
   {
-    name: 'Mr O. Rubabae',
+    name: 'Mr O. Rubaba',
     role: 'Business Development Manager, Powervision',
     relationship: 'Internship',
     quote: '',
