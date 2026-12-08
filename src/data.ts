@@ -427,6 +427,10 @@ export const LIVE_SYSTEMS: LiveSystem[] = [
   },
 ];
 
+/** Byron's own projects that are live online: the homepage strip shows them after LIVE_SYSTEMS,
+ *  linking to their case study (Byron, 8 Dec 2026). Images: /images/live/<slug>.webp + -600. */
+export const LIVE_PROJECTS = ['family-risk'];
+
 // ─── Home page proof strip ───────────────────────────────────────────────────
 // Defined after PROJECTS so the count is derived, never hand-maintained.
 
@@ -434,7 +438,7 @@ export const PROOF = [
   { k: '21', v: 'A-Level points, 5 subjects' },
   // +1: the custom software Byron builds for Die Deutsche Schule, which isn't shown publicly
   // (Byron, 8 Dec 2026: mention it only in general terms, no details).
-  { k: String(LIVE_SYSTEMS.length + 1), v: 'Live systems I’ve worked on' },
+  { k: String(LIVE_SYSTEMS.length + LIVE_PROJECTS.length + 1), v: 'Live systems I’ve worked on' },
   { k: String(PROJECTS.length), v: 'Projects, web & mobile' },
   { k: '2', v: 'Languages: Shona & English' },
 ];
@@ -467,6 +471,7 @@ export const EXPERIENCE: Role[] = [
     period: 'June 2026 – Aug 2026',
     current: false,
     bullets: [
+      'Worked on more than three live systems, including Muzukuru, The Live Streaming Company and Chema.',
       'Engineered responsive image galleries, administrative moderation queues and interactive data tables across client and management portals.',
       'Implemented client-side WebP compression and resolved live-stream comment buffering bottlenecks, cutting storage use and speeding up page loads.',
       'Designed full-stack issue-tracking modules with priority tagging, automated status alerts, pagination and multi-state filtering.',
@@ -647,7 +652,7 @@ export const HOME = {
   availability: 'Open to roles in Zimbabwe & remote, freelance work & partners',
   /** Shown only when public/cv.pdf exists. */
   cvPath: '/cv.pdf',
-  /** Above the services: the live systems (LIVE_SYSTEMS), each opening the real site. */
+  /** Above the services: the live systems (LIVE_SYSTEMS, then LIVE_PROJECTS), sliding when they don't fit. */
   live: { eyebrow: 'Live systems I’ve worked on' },
   // Byron, 11 Nov 2026: most relevant first. myPowervision removed from the site (Byron, 8 Dec 2026).
   // Byron, 11 Nov 2026: the HIT 400 capstone replaces Word Evangelism, and leads.
