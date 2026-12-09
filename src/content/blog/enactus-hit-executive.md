@@ -30,4 +30,4 @@ Enactus judges projects on the change they make, not just on the idea, so that e
 
 Congratulations to the rest of the executive: Tawananyasha Roy Mvuri (President), Elton Chirinda (Vice President), Mutsawashe Nicole Mutetwa (Secretary General), Shingiso Nyengerai (Project Director), Theresa Chirenje (Financial Director) and Tapiwanashe Ngavaseke (Marketing & Publicity Officer). I'm grateful to be serving with you.
 
-If you're a student at HIT and want to put what you're learning to work on real problems, come and find us.
+If you're a student at HIT and want to put what you're learning to work on real problems, come and find us on [Instagram](https://www.instagram.com/hit_enactus/) or [Facebook](https://www.facebook.com/hitenactus).

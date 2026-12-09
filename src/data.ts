@@ -513,6 +513,11 @@ export const ENACTUS_PHOTO = {
   alt: 'The 2026–2027 Enactus HIT executive: Tawananyasha Roy Mvuri, President; Elton Chirinda, Vice President; Mutsawashe Nicole Mutetwa, Secretary General; Shingiso Nyengerai, Project Director; Theresa Chirenje, Financial Director; Byron Tashinga Matsikembare, Monitoring and Evaluations Officer; Tapiwanashe Ngavaseke, Marketing and Publicity Officer',
   caption: 'The 2026–2027 Enactus HIT executive. I’m the monitoring and evaluations officer, bottom left.',
   post: '/blog/enactus-hit-executive',
+  /** Enactus HIT's own pages (Byron, 9 Dec 2026). */
+  socials: [
+    { label: 'Instagram', href: 'https://www.instagram.com/hit_enactus/' },
+    { label: 'Facebook', href: 'https://www.facebook.com/hitenactus' },
+  ],
 };
 
 // ─── Education ───────────────────────────────────────────────────────────────
