@@ -504,6 +504,17 @@ export const LEADERSHIP = [
   { role: 'Peer Educator', org: 'O3 Plus', period: '', focus: 'Student welfare: turning complex topics into plain language' },
 ];
 
+/** The Enactus HIT executive poster (Byron, 9 Dec 2026): shown under Leadership and as the cover of its blog post. */
+export const ENACTUS_PHOTO = {
+  src: '/images/enactus/hit-executive-2026-27.webp',
+  src600: '/images/enactus/hit-executive-2026-27-600.webp',
+  width: 1080,
+  height: 690,
+  alt: 'The 2026–2027 Enactus HIT executive: Tawananyasha Roy Mvuri, President; Elton Chirinda, Vice President; Mutsawashe Nicole Mutetwa, Secretary General; Shingiso Nyengerai, Project Director; Theresa Chirenje, Financial Director; Byron Tashinga Matsikembare, Monitoring and Evaluations Officer; Tapiwanashe Ngavaseke, Marketing and Publicity Officer',
+  caption: 'The 2026–2027 Enactus HIT executive. I’m the monitoring and evaluations officer, bottom left.',
+  post: '/blog/enactus-hit-executive',
+};
+
 // ─── Education ───────────────────────────────────────────────────────────────
 
 export const EDUCATION = [
