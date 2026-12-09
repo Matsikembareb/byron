@@ -33,7 +33,10 @@ const embedTile = Math.min(...embeds.map((e) => snapshotFor(e.embed)?.height ?? 
         <h1 class="h-section mt-4">{HOME.blog.heading}</h1>
         <p class="mt-5 text-[17px] leading-[1.7] text-muted">A new post every week: practical Python notes and honest stories from building software in Zimbabwe.</p>
       </div>
-      <a href="/rss.xml" class="link-arrow shrink-0 md:mb-2">rss feed <Icon name="arrow-up-right" size={14} /></a>
+      <!-- A feed is raw XML in a browser, so with JavaScript the link copies its address for a feed reader instead. -->
+      <a href="/rss.xml" class="link-arrow shrink-0 md:mb-2" data-copy-feed title="Copy the feed address and paste it into a feed reader such as Feedly or Inoreader">
+        <span data-label>rss feed</span> <Icon name="arrow-up-right" size={14} />
+      </a>
     </div>
 
     {categories.length > 1 && (
@@ -116,4 +119,19 @@ const embedTile = Math.min(...embeds.map((e) => snapshotFor(e.embed)?.height ?? 
     chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
     items.forEach((li) => { li.hidden = f !== 'all' && li.dataset.category !== f; });
   }));
+
+  const feed = document.querySelector<HTMLAnchorElement>('[data-copy-feed]');
+  const label = feed?.querySelector<HTMLElement>('[data-label]');
+  feed?.addEventListener('click', async (e) => {
+    if (!navigator.clipboard || !label) return; // no clipboard: open the feed as before
+    e.preventDefault();
+    try {
+      await navigator.clipboard.writeText(feed.href);
+      label.textContent = 'feed address copied, paste it into your reader';
+    } catch {
+      window.location.href = feed.href;
+      return;
+    }
+    setTimeout(() => { label.textContent = 'rss feed'; }, 3000);
+  });
 </script>

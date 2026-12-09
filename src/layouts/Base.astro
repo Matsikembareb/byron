@@ -109,6 +109,8 @@ const siteSchema = {
     <meta name="keywords" content={SITE.keywords} />
     <meta name="author" content={PROFILE.name} />
     <link rel="canonical" href={canonical} />
+    <!-- Lets feed readers find the blog feed from any page. -->
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.shortTitle} – Blog`} href="/rss.xml" />
     {noindex ? <meta name="robots" content="noindex,nofollow" /> : <meta name="robots" content="index,follow,max-image-preview:large" />}
 
     <!-- Icons -->
