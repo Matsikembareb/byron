@@ -31,14 +31,17 @@ function withBuildNodeRuntime(adapter) {
   return adapter;
 }
 
-/** Sitemap lastmod: each published post's `updated` or `date`; the homepage and /blog get the newest. */
+/** Sitemap lastmod: each live post's `updated` or `date`; the homepage and /blog get the newest. */
 function postDates() {
   const dir = new URL('./src/content/blog/', import.meta.url);
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Harare' }).format(new Date());
   /** @type {Record<string, string>} */
   const dates = {};
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
     const front = readFileSync(new URL(file, dir), 'utf8').split('---')[1] ?? '';
     if (/^draft:\s*true/m.test(front)) continue;
+    // Scheduled (future-dated) posts aren't built yet. Same rule as isLive in src/lib/blog.ts.
+    if ((front.match(/^date:\s*["']?(\d{4}-\d{2}-\d{2})/m)?.[1] ?? '') > today) continue;
     const date = (front.match(/^updated:\s*(\S+)/m) ?? front.match(/^date:\s*(\S+)/m))?.[1];
     if (date) dates[file.replace(/\.md$/, '')] = date;
   }

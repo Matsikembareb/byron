@@ -19,17 +19,35 @@ export function postLogos(post: BlogPost): LogoName[] {
   return fallback ? [fallback] : [];
 }
 
-/** Published posts, newest first. Drafts never reach a page, the feed or the sitemap. */
+/** Today in Harare as YYYY-MM-DD. */
+export function todayInHarare(now = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Harare' }).format(now);
+}
+
+/** A frontmatter date as YYYY-MM-DD (dates are read as midnight UTC). */
+export const dayOf = (date: Date): string => date.toISOString().slice(0, 10);
+
+/**
+ * Live = not a draft, and its date has come (Harare time). A future date schedules a post: it stays
+ * hidden until the first build on or after that day, which /api/cron/publish starts each morning.
+ */
+export function isLive(post: BlogPost, today = todayInHarare()): boolean {
+  return !post.data.draft && !!post.data.date && dayOf(post.data.date) <= today;
+}
+
+/** Live posts, newest first. Drafts and scheduled posts never reach a page, the feed or the sitemap. */
 export async function getPublishedPosts(): Promise<BlogPost[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const today = todayInHarare();
+  const posts = await getCollection('blog', (p) => isLive(p, today));
   return posts.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 }
 
-/** Drafts still to come: scheduled ones (a draft with a date) soonest first, then the queue in order. */
+/** Posts still to come: scheduled ones soonest first, then unwritten drafts in queue order. */
 export async function getUpcoming(limit = 2): Promise<BlogPost[]> {
-  const drafts = await getCollection('blog', ({ data }) => data.draft);
-  const when = (p: BlogPost) => p.data.date?.getTime() ?? Infinity;
-  return drafts.sort((a, b) => when(a) - when(b) || (a.data.queue ?? 99) - (b.data.queue ?? 99)).slice(0, limit);
+  const today = todayInHarare();
+  const waiting = await getCollection('blog', (p) => !isLive(p, today));
+  const when = (p: BlogPost) => (p.data.draft ? Infinity : p.data.date!.getTime());
+  return waiting.sort((a, b) => when(a) - when(b) || (a.data.queue ?? 99) - (b.data.queue ?? 99)).slice(0, limit);
 }
 
 /** Minutes to read: frontmatter wins, else ~200 words a minute. */
