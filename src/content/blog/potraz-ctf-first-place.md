@@ -2,7 +2,7 @@
 title: "Last team in, first place: winning the POTRAZ National CTF"
 seoTitle: "POTRAZ National CTF 2026: How Team ChmodX Came First"
 description: "My team, ChmodX, scraped into the POTRAZ National Capture the Flag finals in 20th place out of 69, then won them: first of 20 teams and US$1,500."
-date: 2026-12-22
+date: 2026-12-15
 category: career
 tags: [potraz, ctf, cybersecurity, hit]
 source: blog
