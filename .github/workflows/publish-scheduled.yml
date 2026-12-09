@@ -1,0 +1,65 @@
+# Publishes blog posts on their date. See scripts/publish-scheduled.mjs for how to schedule one.
+# Runs every morning at 07:17 Harare time (05:17 UTC). GitHub can start scheduled runs late,
+# so schedule a LinkedIn post that links to the article for 10:00 or later.
+name: Publish scheduled posts
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-scheduled
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Publish posts that are due
+        id: publish
+        run: node scripts/publish-scheduled.mjs
+
+      - name: Commit and push
+        if: steps.publish.outputs.paths != ''
+        env:
+          MESSAGE: ${{ steps.publish.outputs.message }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/content/blog
+          git commit -m "$MESSAGE"
+          git push
+
+      # Vercel deploys the push. Wait until every new post answers 200, or fail so GitHub emails you.
+      - name: Wait for the posts to go live
+        if: steps.publish.outputs.paths != ''
+        env:
+          PATHS: ${{ steps.publish.outputs.paths }}
+        run: |
+          for p in $PATHS; do
+            url="https://byronmatsikembare.com$p"
+            for i in $(seq 1 40); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url")
+              [ "$code" = "200" ] && echo "live: $url" && continue 2
+              sleep 15
+            done
+            echo "::error::$url still returns $code after 10 minutes. Check the Vercel deployment."
+            exit 1
+          done
+
+      - name: Tell search engines (IndexNow)
+        if: steps.publish.outputs.paths != ''
+        env:
+          PATHS: ${{ steps.publish.outputs.paths }}
+        run: node scripts/indexnow.mjs $PATHS /blog /
