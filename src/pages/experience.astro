@@ -68,6 +68,9 @@ import { EXPERIENCE, LEADERSHIP, ENACTUS_PHOTO } from '../data.ts';
       <figcaption class="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[14px] text-muted">
         {ENACTUS_PHOTO.caption}
         <a href={ENACTUS_PHOTO.post} class="link-arrow">how I got here <Icon name="arrow-right" size={14} /></a>
+        {ENACTUS_PHOTO.socials.map((s) => (
+          <a href={s.href} class="link-arrow" target="_blank" rel="noopener noreferrer">Enactus HIT on {s.label} <Icon name="arrow-up-right" size={14} /></a>
+        ))}
       </figcaption>
     </figure>
   </section>
