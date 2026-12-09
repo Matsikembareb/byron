@@ -25,10 +25,11 @@ export async function getPublishedPosts(): Promise<BlogPost[]> {
   return posts.sort((a, b) => (b.data.date?.getTime() ?? 0) - (a.data.date?.getTime() ?? 0));
 }
 
-/** Unwritten drafts in their planned order. */
+/** Drafts still to come: scheduled ones (a draft with a date) soonest first, then the queue in order. */
 export async function getUpcoming(limit = 2): Promise<BlogPost[]> {
   const drafts = await getCollection('blog', ({ data }) => data.draft);
-  return drafts.sort((a, b) => (a.data.queue ?? 99) - (b.data.queue ?? 99)).slice(0, limit);
+  const when = (p: BlogPost) => p.data.date?.getTime() ?? Infinity;
+  return drafts.sort((a, b) => when(a) - when(b) || (a.data.queue ?? 99) - (b.data.queue ?? 99)).slice(0, limit);
 }
 
 /** Minutes to read: frontmatter wins, else ~200 words a minute. */
