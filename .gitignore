@@ -39,3 +39,6 @@ PORTFOLIO_CONTENT.md
 LINKEDIN_PROFILE.md
 WEBSITE_VISION.md
 _legacy/
+
+# VS Code Local History: holds copies of edited files, including .env
+.history/
