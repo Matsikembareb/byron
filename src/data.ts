@@ -294,7 +294,7 @@ export const PROJECTS: Project[] = [
       'CogniAdapt maps a topic into a graph of concepts and adapts lessons for learners with dyslexia, ADHD or language barriers. I worked on its FastAPI backend.',
     accent: '#6b21a8',
     tileKind: 'Learning platform',
-    tileMeta: 'FastAPI · Microsoft competition',
+    tileMeta: 'FastAPI · Enactus competition',
     status: 'Team project',
     // Repos created Dec 2025; Byron's backend commits are from Jan 2026 (github.com/CogniAdapt).
     period: 'Dec 2025 – Jan 2026',
@@ -305,7 +305,7 @@ export const PROJECTS: Project[] = [
     // Byron, 11 Nov 2026: the code is in the CogniAdapt org. Logo from the frontend repo; the
     // screenshot is its landing page, rendered from that repo.
     repo: 'https://github.com/CogniAdapt',
-    cvLine: 'AI learning platform for a Microsoft competition. On its FastAPI backend I added Groq and MongoDB, falling back to Azure.',
+    cvLine: 'AI learning platform for an Enactus competition. On its FastAPI backend I added Groq and MongoDB, falling back to Azure.',
     logo: '/images/projects/cogniadapt/logo.webp',
     image: '/images/projects/cogniadapt/home.webp',
     imageAlt: 'CogniAdapt landing page: a brain mascot on a trampoline under a graduation cap, the headline "Learn Smarter, Not Harder" and buttons to start learning or watch a demo',
@@ -313,7 +313,7 @@ export const PROJECTS: Project[] = [
     blocks: [
       {
         h: 'What it is',
-        body: 'CogniAdapt is an AI learning platform for students with learning differences, such as dyslexia or ADHD, or a language barrier. It breaks a topic into a graph of concepts, each building on the ones before it, and adapts the lessons to the learner. When a student struggles, it steps back to repair the concept they are missing instead of repeating the same lesson. It tracks progress through the graph and can read lessons aloud. We built it for a Microsoft competition.',
+        body: 'CogniAdapt is an AI learning platform for students with learning differences, such as dyslexia or ADHD, or a language barrier. It breaks a topic into a graph of concepts, each building on the ones before it, and adapts the lessons to the learner. When a student struggles, it steps back to repair the concept they are missing instead of repeating the same lesson. It tracks progress through the graph and can read lessons aloud. We built it for a competition hosted by Enactus.',
       },
       {
         h: 'My part',
@@ -497,10 +497,11 @@ export const EXPERIENCE: Role[] = [
 
 export const LEADERSHIP = [
   { role: 'Chairperson', org: 'CoDe Youth Advisory Committee', period: 'May 2026 – present', focus: 'A study of delivering sexual and reproductive health services through collection lockers: people submit tests, request and receive results, and collect pills and condoms, using a web app, WhatsApp chat and payments.' },
+  // Byron, 8 Dec 2026: on the 2026–2027 Enactus HIT executive; joined through the Enactus competition CogniAdapt was built for.
+  { role: 'Monitoring & Evaluations Officer', org: 'Enactus HIT', period: 'April 2026 – present', focus: 'On the 2026–2027 executive. I joined Enactus through its competition, which my team entered with CogniAdapt.' },
   { role: 'Secretary', org: 'SAYWHAT', period: '', focus: 'Student sexual and reproductive health advocacy' },
   { role: 'Counsellor', org: 'Friendship Bench', period: '', focus: 'Student mental health: active listening and strict confidentiality' },
   { role: 'Peer Educator', org: 'O3 Plus', period: '', focus: 'Student welfare: turning complex topics into plain language' },
-  { role: 'Member', org: 'Enactus', period: 'April 2026 – present', focus: 'Entrepreneurship for community impact' },
 ];
 
 // ─── Education ───────────────────────────────────────────────────────────────
