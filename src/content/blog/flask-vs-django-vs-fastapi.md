@@ -22,7 +22,7 @@ If you're learning Python web development, one question comes up fast: which fra
 
 ## FastAPI: built for modern APIs
 
-[FastAPI](https://fastapi.tiangolo.com/) uses Python type hints and [Pydantic](https://pydantic.dev/docs/) to validate data, supports async code, and generates interactive API docs automatically. It has no built-in ORM or admin panel, so it's usually paired with a separate front end such as React. I used it for CogniAdapt, an education platform my team built for a competition hosted by Enactus.
+[FastAPI](https://fastapi.tiangolo.com/) uses Python type hints and [Pydantic](https://pydantic.dev/docs/) to validate data, supports async code, and generates interactive API docs automatically. It has no built-in ORM or admin panel, so it's usually paired with a separate front end such as React. I used it for CogniAdapt, an education platform I built for a Microsoft competition.
 
 ## What about speed?
 
