@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": false,
+  "crons": [{ "path": "/api/cron/publish", "schedule": "0 5 * * *" }],
   "headers": [
     {
       "source": "/(.*)",

@@ -1,7 +1,7 @@
 // Blog content collection. Schema from WEBSITE_VISION.md §4, plus two optional fields:
 //   project — slug of a related project, so every post can link to one (content kit rule)
 //   queue   — order of unwritten drafts in the "Coming up" list on /blog
-//   A draft with a date is scheduled: scripts/publish-scheduled.mjs publishes it on that date.
+//   A post with a future date is scheduled: it goes live that morning (see isLive in src/lib/blog.ts).
 import { defineCollection, z } from 'astro:content';
 
 export const CATEGORIES = ['python', 'build-log', 'career', 'community'] as const;
