@@ -1,46 +1,41 @@
 ---
-title: "The competitions I lost in 2026, and what they taught me"
-seoTitle: "The Competitions I Lost in 2026 and What They Taught Me"
-description: "Before my team won the POTRAZ CTF, I lost a lot: ProfiLink, Seed Co, Cimas, a clean-tech challenge and the Econet hackathon. Here is what I learnt."
+title: "Five losses and one win: what 2026 taught me"
+seoTitle: "Five Competitions I Lost in 2026, and What They Taught Me"
+description: "The same year my team won the POTRAZ CTF, I lost five other competitions. What those losses taught me about planning, teamwork, focus and showing up."
 date: 2027-01-12
 category: career
 tags: [competitions, hackathons, lessons, hit]
 source: blog
 ---
 
-In December my team won the [POTRAZ National Capture the Flag finals](/blog/potraz-ctf-first-place). That post makes 2026 look like a good year for competitions. Mostly, it wasn't. Here's the rest of it.
+In December my team won the [POTRAZ National Capture the Flag finals](/blog/potraz-ctf-first-place). You might have seen the photo: the trophy, the big cheque, three of us grinning.
 
-## ProfiLink (February)
+That photo has a quiet backstory. The same year, I lost five times.
 
-ProfiLink was my idea for reverse recruiting. Instead of applicants sending the same application to dozens of companies, recruiters search verified profiles and contact the people they need.
+## The ones that got away
 
-I applied to the Oxford Africa Conference's Innovation Seed Fund for a grant to build it, and my team entered it in a competition hosted by Enactus. Neither went through. The good part: that competition is how I found Enactus, and I'm now [on its executive](/blog/enactus-hit-executive).
+- **ProfiLink**, my idea to end the endless job application, didn't make it through the Enactus competition. It led me to [Enactus itself](/blog/enactus-hit-executive) instead.
+- **The Seed Co–BOOST Innovation Challenge** took me all the way to the finalists, and no further.
+- **Cimas Healthathon 3.0** passed me by.
+- **A clean-tech challenge**, with an idea for solar-powered rural clinics, went quiet. I never heard back.
+- **The Econet E-Novate Hackathon** didn't go my way.
 
-Looking back, I applied as a solo founder, and development hadn't started. I was asking people to fund a plan.
+Each one stung. Each one also left something behind.
 
-## Seed Co–BOOST Innovation Challenge (July)
+## What the losses left me
 
-Seed Co set real problems from across its business, from seed testing to supply chains. My entry made it to the finalists. Then it lost.
+**Plan before you build.** Excitement is a good start and a bad plan. The research you skip is the question the judges ask.
 
-## Cimas Healthathon 3.0 (July)
+**Dedication outlasts inspiration.** Ideas arrive easily. The work that wins comes later, on the nights the idea has stopped feeling new.
 
-I proposed an integrated digital health and referral platform: one paperless system for community screening, maternal tracking, chronic disease care and telemedicine. It didn't win.
+**Find people who are strong where you are weak.** I used to try to carry everything myself. POTRAZ was won by three of us, each covering what the others couldn't.
 
-Looking back, it was four products pretending to be one.
+**Stay focused.** Trying to solve everything is the surest way to solve nothing. One problem solved well beats four solved halfway.
 
-## Clean Tech Innovation Program (October)
+## Why I keep showing up
 
-For Schneider Electric's Energy Transition and Decarbonization Innovation Challenge in Africa, I led our entry: Chiedza, AI-managed solar power for rural clinics, which deliver babies at night and keep vaccines cold on solar and batteries. I submitted it and never heard back.
+A loss isn't a verdict. It's a draft.
 
-## Econet E-Novate Hackathon (December)
+Every "no" this year taught me something a "yes" couldn't, and they're why I don't take the win for granted.
 
-The hackathon ran in the first week of December. Two days before projects were due, my submission on Devpost was still called "Untitled". It was a failure.
-
-## What they taught me
-
-- **Plan carefully, and do the research.** A good idea doesn't survive a rushed entry.
-- **Dedication.** The work that wins happens after the first draft, when the excitement has worn off.
-- **Build a team that covers your weaknesses.** I went into ProfiLink alone. I won POTRAZ with two teammates who are strong where I'm not.
-- **Stay focused.** Solve one problem well, not four at once.
-
-Losing is most of what competitions are. Next semester I'm entering more, with this list in my pocket.
+So next semester I'll enter again: better prepared, better teamed, more focused. If you lost something this year too, enter again. The next one might be yours.
