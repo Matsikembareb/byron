@@ -349,20 +349,21 @@ export const PROJECTS: Project[] = [
     slug: 'word-evangelism-ministries',
     title: 'Word Evangelism Ministries',
     h1: 'Word Evangelism Ministries',
-    tagline: 'A publicity website for a ministry',
-    summary: 'A publicity website for Word Evangelism Ministries.',
+    tagline: 'A church website the pastor and media team update themselves',
+    summary: 'A church website with its own editing dashboard, so the pastor and media team keep it up to date without a developer.',
     metaTitle: 'Word Evangelism Ministries',
-    metaDescription: 'A publicity website built by Byron Matsikembare.',
+    metaDescription: 'The Word Evangelism Ministries website, designed and built by Byron Matsikembare, with a dashboard the church uses to update it.',
     accent: '#7c3aed',
     tileTitle: 'Word Evangelism',
-    // No url: no public link exists (Byron, 10 Nov 2026).
+    // Live since 16 Dec 2026 (Byron built it on his own; it replaces the earlier publicity site).
+    url: 'https://www.wordevangelism.org.zw',
     tileKind: 'Website',
-    tileMeta: 'Website',
-    status: 'Website',
+    tileMeta: 'Next.js · Payload CMS',
+    status: 'Live',
     featured: false,
     caseStudy: false,
-    role: '',
-    stack: [],
+    role: 'Designer and developer',
+    stack: ['Next.js', 'Payload CMS', 'PostgreSQL', 'Tailwind CSS'],
     blocks: [],
   },
 ];
@@ -385,6 +386,17 @@ export interface LiveSystem {
 }
 
 export const LIVE_SYSTEMS: LiveSystem[] = [
+  {
+    // Byron, 16 Dec 2026: his own build, so "designed and built", not "contributed".
+    slug: 'word-evangelism',
+    name: 'Word Evangelism Ministries',
+    kind: 'Church website',
+    url: 'https://www.wordevangelism.org.zw',
+    summary:
+      'A church website with its own editing dashboard: the pastor and media team update events, service times, photos and pages themselves, with no developer needed.',
+    contribution: 'Designed and built by me, and I look after it.',
+    org: '',
+  },
   {
     slug: 'deutsche-schule',
     name: 'Die Deutsche Schule',
