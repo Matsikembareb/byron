@@ -690,7 +690,12 @@ export const FOOTER = {
 export const HOME = {
   // Byron, 16 Dec 2026: asked for a better headline that covers more than web apps.
   eyebrow: 'Byron Matsikembare · Developer · POTRAZ National CTF champion 2026',
-  headline: 'I build web apps, websites and networks that solve',
+  // Byron, 16 Dec 2026: "make this cooler". The word after "I build" cycles through `headlineWords`;
+  // screen readers and search engines get `headlineSpoken`.
+  headline: 'I build',
+  headlineWords: ['web apps', 'websites', 'software', 'networks', 'Starlink'],
+  headlineSpoken: 'web apps, websites, software, networks and Starlink installations',
+  headlineTail: 'that solve',
   headlineEmphasis: 'real problems in Zimbabwe',
   /** Hero photo (Byron, 16 Dec 2026: "a picture of me with a trophy"). */
   heroImage: {
