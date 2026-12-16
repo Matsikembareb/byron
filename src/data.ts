@@ -361,11 +361,12 @@ export const PROJECTS: Project[] = [
   {
     slug: 'word-evangelism-ministries',
     title: 'Word Evangelism Ministries',
-    h1: 'Word Evangelism Ministries',
+    h1: 'Word Evangelism Ministries: a church website the church updates itself',
     tagline: 'A church website the pastor and media team update themselves',
     summary: 'A church website with its own editing dashboard, so the pastor and media team keep it up to date without a developer.',
-    metaTitle: 'Word Evangelism Ministries',
+    metaTitle: 'Word Evangelism Ministries: Church Website, Harare',
     metaDescription: 'The Word Evangelism Ministries website, designed and built by Byron Matsikembare, with a dashboard the church uses to update it.',
+    topics: ['church website', 'Payload CMS', 'Next.js', 'content management', 'Harare', 'Zimbabwe'],
     accent: '#7c3aed',
     tileTitle: 'Word Evangelism',
     // Live since 16 Dec 2026 (Byron built it on his own; it replaces the earlier publicity site).
@@ -373,11 +374,58 @@ export const PROJECTS: Project[] = [
     tileKind: 'Website',
     tileMeta: 'Next.js · Payload CMS',
     status: 'Live',
+    // From the repo's first commit (16 Nov 2026) to launch (16 Dec 2026).
+    period: 'Nov – Dec 2026',
     featured: false,
-    caseStudy: false,
+    // Byron, 16 Dec 2026: give it a project page with screenshots.
+    caseStudy: true,
     role: 'Designer and developer',
     stack: ['Next.js', 'Payload CMS', 'PostgreSQL', 'Tailwind CSS'],
-    blocks: [],
+    urlLabel: 'Visit wordevangelism.org.zw',
+    // Screenshots of the live site, 16 Dec 2026.
+    image: '/images/projects/word-evangelism/home.webp',
+    imageAlt: 'Home page of the Word Evangelism Ministries website: the verse Romans 10:13 over a photo of the pastor preaching, with a short video from a recent service',
+    gallery: [
+      {
+        src: '/images/projects/word-evangelism/about.webp',
+        alt: 'The About page: a photo of Rev. P. Shoniwa preaching beside a short introduction to the ministry, with YouTube and Facebook buttons',
+        caption: 'The About page. The pastor edits the photo and the church’s story from the dashboard.',
+      },
+      {
+        src: '/images/projects/word-evangelism/mobile.webp',
+        alt: 'The home page on a phone: the verse, a short welcome and buttons for upcoming gatherings and WhatsApp',
+        caption: 'Built for phones first, since that’s where most visitors come from.',
+      },
+      {
+        src: '/images/projects/word-evangelism/contact.webp',
+        alt: 'The Contact page: phone numbers with call and WhatsApp buttons, and the church’s address in Belvedere, Harare with a map button',
+        caption: 'Contact details, one tap to call or WhatsApp, and a map link, all edited by the church.',
+      },
+      {
+        src: '/images/projects/word-evangelism/service-times.webp',
+        alt: 'The Service times page, explaining that services move between venues and linking to upcoming gatherings',
+        caption: 'Service times. The church has no fixed venue, so this page points to the gatherings list.',
+      },
+    ],
+    relatedPost: 'church-website-you-can-update',
+    blocks: [
+      {
+        h: 'What it is',
+        body: 'The website for Word Evangelism Ministries, a church in Harare led by Rev. P. Shoniwa. Visitors can see upcoming gatherings, read about the church, watch a short clip from a recent service, and call or WhatsApp the church in one tap.',
+      },
+      {
+        h: 'Updated by the church, not by me',
+        body: 'Most church websites go quiet because only the developer can change them. This one has its own dashboard. The pastor and media team each have their own login, and they update events, service times, the home and about pages, contact details and photos themselves. An admin manages who is on the team.',
+      },
+      {
+        h: 'Built around a church with no fixed venue',
+        body: 'The church’s services and outreach move between venues, so there are no regular service times to list. Instead, every gathering is an event with its own date, place and photo, and the service times page points people there.',
+      },
+      {
+        h: 'How it’s built',
+        body: 'Next.js and Payload CMS in one app, with PostgreSQL on Neon, images on Vercel Blob storage, and Tailwind CSS, hosted on Vercel at wordevangelism.org.zw. Unit, API and browser tests run with Vitest and Playwright. I set up the sitemap and structured data, and added the site to Google Search Console and Bing. I look after the hosting, updates and fixes.',
+      },
+    ],
   },
 ];
 
