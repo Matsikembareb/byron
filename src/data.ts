@@ -736,9 +736,23 @@ export const FOOTER = {
 // ─── Homepage copy (Figma frames 9:77 / 9:351) ───────────────────────────────
 
 export const HOME = {
-  eyebrow: 'Byron Matsikembare · Python full-stack developer',
-  headline: 'I build minimal, functional web apps with Python and React, for',
+  // Byron, 16 Dec 2026: asked for a better headline that covers more than web apps.
+  eyebrow: 'Byron Matsikembare · Developer · POTRAZ National CTF champion 2026',
+  // Byron, 16 Dec 2026: "make this cooler". The word after "I build" cycles through `headlineWords`;
+  // screen readers and search engines get `headlineSpoken`.
+  headline: 'I build',
+  headlineWords: ['web apps', 'websites', 'software', 'networks', 'Starlink'],
+  headlineSpoken: 'web apps, websites, software, networks and Starlink installations',
+  headlineTail: 'that solve',
   headlineEmphasis: 'real problems in Zimbabwe',
+  /** Hero photo (Byron, 16 Dec 2026: "a picture of me with a trophy"). */
+  heroImage: {
+    src: '/images/hero-trophy',
+    // Byron's own photo from the night of the final (WhatsApp, 1 Dec 2026).
+    alt: 'Me smiling with the POTRAZ National Capture the Flag first-place trophy and my finalist lanyard, at the venue after the final',
+    caption: '1st of 20 teams, POTRAZ National CTF, Dec 2026',
+    href: '/blog/potraz-ctf-first-place',
+  },
   /** Not in the Figma frame: added because the current role must appear in the hero. */
   currentRole: "IT systems developer at Die Deutsche Schule Harare, where I build custom software for the school.",
   availability: 'Open to roles in Zimbabwe & remote, freelance work & partners',
@@ -752,7 +766,14 @@ export const HOME = {
   // Byron, 10 Nov 2026: the services he offers, plus his goal of starting a company.
   services: {
     eyebrow: 'Services',
-    heading: 'From a wedding invite to custom software',
+    // Byron, 16 Dec 2026: the heading should name networking too.
+    heading: 'Websites, software, networking and Starlink installation',
+    /** Byron, 16 Dec 2026: Starlink-only video cards above the icon grid, from the DDS install. */
+    featured: [
+      { h: 'Mounting the dish', body: 'Drilling the wall mount on a rooftop in Harare.', video: '/videos/starlink-mounting.mp4', poster: '/images/networking/starlink-mounting-poster.webp', label: 'Me drilling the wall mount for a Starlink dish on a Harare rooftop' },
+      { h: 'Dish up, signal in', body: 'Starlink mounted, aimed and online over the city.', video: '/videos/starlink-dish.mp4', poster: '/images/networking/starlink-dish-poster.webp', label: 'The installed Starlink dish on its mount, with the Harare skyline behind it' },
+      { h: 'Cable run inside', body: 'Routing the network cable through the ceiling to the router.', video: '/videos/starlink-cabling.mp4', poster: '/images/networking/starlink-cabling-poster.webp', label: 'Ceiling tiles lifted and a ladder in the corridor while the Starlink cable is run through the building' },
+    ],
     items: [
       { icon: 'globe', h: 'Websites', body: 'Fast, mobile-friendly sites for businesses, ministries and individuals.' },
       { icon: 'blocks', h: 'Custom software', body: 'Web apps built around how you already work, like the software I build for a school.' },

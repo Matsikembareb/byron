@@ -52,30 +52,70 @@ const rows = [
 
 <Base metaTitle={SITE.title} description={SITE.description}>
   <!-- Hero -->
-  <section class="wrap pt-14 pb-16 lg:pt-[112px] lg:pb-[88px]">
-    <div class="relative lg:pl-[70px]">
+  <section class="wrap pt-14 pb-16 lg:pt-[96px] lg:pb-[80px]">
+    <div class="relative grid lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-12 lg:gap-16 items-center lg:pl-[70px]">
       <Icon name="arrow-down" size={22} class="hidden lg:block absolute left-0 top-8 text-muted" />
-      <!-- One H1 holding the name and the pitch, so a search for the name lands here first. -->
-      <h1>
-        <span class="eyebrow block">{HOME.eyebrow}</span>
-        <span class="block mt-6 lg:mt-9 max-w-[1020px] text-[40px] leading-[1.18] sm:text-[52px] lg:text-[64px] font-normal tracking-[-0.01em] text-ink">
-          {HOME.headline}{' '}
-          <span class="text-accent underline decoration-[3px] underline-offset-[6px] lg:underline-offset-[10px]">{HOME.headlineEmphasis}</span>.
-        </span>
-      </h1>
-      <p class="mt-6 max-w-[640px] text-[17px] leading-[1.7] text-muted">{HOME.currentRole}</p>
-      <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a href="/contact" class="inline-flex items-center gap-2.5 rounded bg-surface px-4 py-2.5 text-[14px] text-ink hover:text-accent transition-colors">
-          <span class="w-2 h-2 rounded-full bg-[var(--ok)]" aria-hidden="true"></span>
-          {HOME.availability}
-          <Icon name="arrow-right" size={14} />
-        </a>
-        {hasCv && (
-          <a href={HOME.cvPath} class="btn btn-outline" download>Download CV</a>
-        )}
+      <div>
+        <!-- One H1 holding the name and the pitch, so a search for the name lands here first. -->
+        <h1>
+          <span class="eyebrow block">{HOME.eyebrow}</span>
+          <span class="block mt-6 lg:mt-9 max-w-[900px] text-[40px] leading-[1.18] sm:text-[52px] lg:text-[56px] xl:text-[62px] font-normal tracking-[-0.01em] text-ink">
+            {HOME.headline}{' '}
+            <span class="sr-only">{HOME.headlineSpoken}</span>
+            <span class="rotator text-accent font-medium" aria-hidden="true" data-rotator>
+              {HOME.headlineWords.map((w, i) => <span class:list={['rotator-word', { 'is-on': i === 0 }]}>{w}</span>)}
+            </span><br class="hidden sm:block" />
+            {' '}{HOME.headlineTail}{' '}
+            <span class="hl-emph">{HOME.headlineEmphasis}</span>.
+          </span>
+        </h1>
+        <p class="mt-6 max-w-[640px] text-[17px] leading-[1.7] text-muted">{HOME.currentRole}</p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="/contact" class="inline-flex items-center gap-2.5 rounded bg-surface px-4 py-2.5 text-[14px] text-ink hover:text-accent transition-colors">
+            <span class="w-2 h-2 rounded-full bg-[var(--ok)]" aria-hidden="true"></span>
+            {HOME.availability}
+            <Icon name="arrow-right" size={14} />
+          </a>
+          {hasCv && (
+            <a href={HOME.cvPath} class="btn btn-outline" download>Download CV</a>
+          )}
+        </div>
       </div>
+      <figure class="max-w-[380px] w-full justify-self-center lg:justify-self-end">
+        <a href={HOME.heroImage.href} class="group block overflow-hidden rounded border border-line bg-surface">
+          <img
+            src={`${HOME.heroImage.src}.webp`}
+            srcset={`${HOME.heroImage.src}-380.webp 380w, ${HOME.heroImage.src}.webp 760w`}
+            sizes="(min-width: 1280px) 380px, (min-width: 1024px) 340px, 90vw"
+            alt={HOME.heroImage.alt}
+            width="760"
+            height="1000"
+            fetchpriority="high"
+            class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        </a>
+        <figcaption class="mt-3 flex items-center gap-2 text-[14px] text-muted">
+          <Icon name="star" size={14} class="text-accent" /> {HOME.heroImage.caption}
+        </figcaption>
+      </figure>
     </div>
   </section>
+
+  <!-- Byron, 16 Dec 2026: the HIT 400 support ask, right under the hero. -->
+  {capstone?.supportAsk && (
+    <section class="wrap pb-16 lg:pb-20" aria-label="Help with my HIT 400 project">
+        <div class="rounded border border-line p-7 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
+          <div>
+            <p class="eyebrow">My HIT 400 capstone needs you</p>
+            <h2 class="mt-3 text-[22px] lg:text-[26px] leading-snug font-normal text-ink">{capstone.supportAsk.heading}</h2>
+            <p class="mt-3 text-[16px] leading-[1.7] text-muted max-w-[640px]">
+              I’m looking for doctors to test it, a medical aid or clinic to pilot it, funding for the wearable hardware, and mentors.
+            </p>
+          </div>
+          <a href={`/projects/${capstone.slug}#support`} class="btn btn-primary self-start md:self-auto">How you can help <Icon name="arrow-right" size={16} /></a>
+        </div>
+    </section>
+  )}
 
   <!-- Live systems strip (full width): four tiles across on a laptop, two on a tablet, one and a
        bit on a phone. Tiles that don't fit slide in: swipe or arrows, plus a slow auto-advance. -->
@@ -97,12 +137,29 @@ const rows = [
     <ul id="live-track" class="live-track px-4 flex gap-4" data-live-track>
       {liveTiles.map((t) => <li class="live-item"><LiveTile {...t} /></li>)}
     </ul>
+    <!-- Byron, 16 Dec 2026: moved here from under the services grid. -->
+    <p class="wrap mt-8 text-center">
+      <a href="/services" class="link-arrow">how I work, what I build and how to hire me <Icon name="arrow-right" size={14} /></a>
+    </p>
   </section>
 
   <!-- Services -->
   <section class="wrap section">
-    <SectionHead eyebrow={HOME.services.eyebrow} heading={HOME.services.heading} align="center" maxWidth="720px" />
-    <ul class="mt-12 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-line">
+    <SectionHead eyebrow={HOME.services.eyebrow} heading={HOME.services.heading} align="center" maxWidth="820px" />
+    <ul class="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-[960px] mx-auto">
+      {HOME.services.featured.map((f) => (
+        <li>
+          <a href="/services#networking" class="group block">
+            <div class="aspect-[4/5] overflow-hidden rounded border border-line bg-surface">
+              <video data-autoplay src={f.video} poster={f.poster} muted loop playsinline preload="none" aria-label={f.label} width="360" height="640" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"></video>
+            </div>
+            <h3 class="mt-4 text-[19px] font-normal text-ink group-hover:text-accent transition-colors">{f.h} <Icon name="arrow-right" size={15} class="inline -mt-0.5" /></h3>
+            <p class="mt-1 text-[14px] leading-[1.6] text-muted">{f.body}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ul class="mt-10 lg:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-line">
       {HOME.services.items.map((s) => (
         <li class="flex flex-col items-center text-center border-r border-b border-line px-8 py-10 lg:min-h-[250px]">
           <Icon name={s.icon} size={40} class="text-ink" />
@@ -112,7 +169,7 @@ const rows = [
       ))}
     </ul>
     <p class="mt-10 text-center">
-      <a href="/services" class="link-arrow">how I work, what I build and how to hire me <Icon name="arrow-right" size={14} /></a>
+      <a href="/services#networking" class="link-arrow">need Starlink installed or a network set up? <Icon name="arrow-right" size={14} /></a>
     </p>
   </section>
 
@@ -122,18 +179,6 @@ const rows = [
     <div class="mt-12 lg:mt-16 grid md:grid-cols-2 gap-x-10 gap-y-14 lg:gap-y-16">
       {selected.map((p) => <WorkTile project={p} />)}
     </div>
-    {capstone?.supportAsk && (
-      <div class="mt-14 lg:mt-20 rounded border border-line p-7 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
-        <div>
-          <p class="eyebrow">My HIT 400 capstone needs you</p>
-          <h3 class="mt-3 text-[22px] lg:text-[26px] leading-snug font-normal text-ink">{capstone.supportAsk.heading}</h3>
-          <p class="mt-3 text-[16px] leading-[1.7] text-muted max-w-[640px]">
-            I’m looking for doctors to test it, a medical aid or clinic to pilot it, funding for the wearable hardware, and mentors.
-          </p>
-        </div>
-        <a href={`/projects/${capstone.slug}#support`} class="btn btn-primary self-start md:self-auto">How you can help <Icon name="arrow-right" size={16} /></a>
-      </div>
-    )}
   </section>
 
   <Stats />
@@ -179,6 +224,23 @@ const rows = [
 </Base>
 
 <style>
+  /* Hero: the cycling word. Words share one grid cell; the active one slides up into place. */
+  .rotator { display: inline-grid; vertical-align: top; overflow: hidden; }
+  .rotator-word { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(70%); transition: opacity .45s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+  .rotator-word.is-on { opacity: 1; transform: none; }
+  .rotator-word.is-off { opacity: 0; transform: translateY(-70%); }
+  /* The emphasis: a highlighter stroke that draws itself in on load. */
+  .hl-emph {
+    color: var(--accent);
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 18%, transparent) 62%) no-repeat 0 0 / 0% 100%;
+    animation: hl-draw 1.1s .5s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes hl-draw { to { background-size: 100% 100%; } }
+  @media (prefers-reduced-motion: reduce) {
+    .rotator-word { transition: none; }
+    .hl-emph { animation: none; background-size: 100% 100%; }
+  }
+
   /* Live systems strip: a row that scrolls sideways, snapping tile by tile. */
   .live-track {
     overflow-x: auto;
@@ -262,5 +324,35 @@ const rows = [
     track.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     update();
+  }
+
+  // Hero: cycle the word after "I build" every 2.2 s (skipped when the visitor prefers less motion).
+  const rot = document.querySelector<HTMLElement>('[data-rotator]');
+  if (rot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const words = [...rot.children] as HTMLElement[];
+    let cur = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      const prev = words[cur];
+      cur = (cur + 1) % words.length;
+      prev.classList.replace('is-on', 'is-off');
+      words[cur].classList.remove('is-off');
+      words[cur].classList.add('is-on');
+      setTimeout(() => prev.classList.remove('is-off'), 500);
+    }, 2200);
+  }
+
+  {
+    const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+    if (vids.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      }, { threshold: 0.35 });
+      vids.forEach((v) => io.observe(v));
+    }
   }
 </script>
