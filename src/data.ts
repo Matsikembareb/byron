@@ -86,6 +86,8 @@ export interface Project {
   gallery?: { src: string; alt: string; caption: string }[];
   /** Illustrated before/after panel (art in src/assets/<slug>/without.svg and with.svg). */
   beforeAfter?: { without: string[]; with: string[] };
+  /** A "help me take this further" band with what the project needs, linking to /contact. */
+  supportAsk?: { heading: string; body: string; asks: { h: string; body: string }[] };
   /** Show the "support this project" band (needs DONATE_URL in src/config.ts). */
   donate?: boolean;
   /** Show the "star it / contributions welcome" band (needs `repo`). */
@@ -155,6 +157,17 @@ export const PROJECTS: Project[] = [
     ],
     cvLine: 'HIT 400 capstone: rebuilds family trees from medical-aid records and scores hereditary risk for clinicians. Live demo, synthetic data.',
     relatedPost: 'hit400-family-risk',
+    // Byron, 16 Dec 2026: the four kinds of support he's looking for.
+    supportAsk: {
+      heading: 'Help me take Family Risk further',
+      body: 'Family Risk is a student project with a working prototype. To test it in the real world, I’m looking for people who can help.',
+      asks: [
+        { h: 'Doctors and clinicians', body: 'Try the live demo and tell me what would make it useful in your practice.' },
+        { h: 'Medical aids and clinics', body: 'Open to a conversation, or a small pilot with properly protected data.' },
+        { h: 'Funding and hardware', body: 'Help with the ESP32 wearable parts and the costs of testing.' },
+        { h: 'Mentors and advisors', body: 'People with health-tech, clinical or research experience.' },
+      ],
+    },
     blocks: [
       {
         h: 'The problem',
@@ -475,6 +488,8 @@ export const EXPERIENCE: Role[] = [
     bullets: [
       'Build and run custom software for the school.',
       'Contributed to the school’s public website.',
+      // Byron, 16 Dec 2026: the Starlink job (14 Dec) was for the school; kept general.
+      'Installed Starlink internet and ran network cabling for the school.',
     ],
   },
   {
@@ -695,7 +710,8 @@ export const HOME = {
       { icon: 'blocks', h: 'Custom software', body: 'Web apps built around how you already work, like the software I build for a school.' },
       { icon: 'calendar-heart', h: 'Invites & voting', body: 'Web-based wedding invitations, online voting and similar sites for events.' },
       { icon: 'lightbulb', h: 'Consulting', body: 'Advice on choosing a stack, planning a system or improving the one you have.' },
-      { icon: 'life-buoy', h: 'Project assistance', body: 'An extra pair of hands to get a software project unstuck and shipped.' },
+      // Byron, 16 Dec 2026: networking replaces project assistance (still offered under consulting on /services).
+      { icon: 'satellite-dish', h: 'Networking & Starlink', body: 'Starlink installation, network cabling, Wi-Fi and router setup, and IT support.' },
       { icon: 'graduation-cap', h: 'Learning support', body: 'Guidance for students learning to code, and collaboration on shared projects.' },
       { icon: 'share-2', h: 'Free sharing', body: 'Open-source code like Flask-Setup, and lessons shared freely on this blog.' },
       { icon: 'handshake', h: 'Partnerships', body: 'I’m working toward starting a software company, and I’m looking for business partners.' },

@@ -16,6 +16,8 @@ import { getPublishedPosts } from '../lib/blog.ts';
 
 const bySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug)!;
 const selected = HOME.selected.map(bySlug);
+// Byron, 16 Dec 2026: advertise the HIT 400 capstone's support ask under Selected work.
+const capstone = PROJECTS.find((p) => p.slug === 'family-risk');
 const host = (url: string) => new URL(url).host;
 // The live sites open the real site; Byron's own live projects open their case study.
 const liveTiles = [
@@ -120,6 +122,18 @@ const rows = [
     <div class="mt-12 lg:mt-16 grid md:grid-cols-2 gap-x-10 gap-y-14 lg:gap-y-16">
       {selected.map((p) => <WorkTile project={p} />)}
     </div>
+    {capstone?.supportAsk && (
+      <div class="mt-14 lg:mt-20 rounded border border-line p-7 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
+        <div>
+          <p class="eyebrow">My HIT 400 capstone needs you</p>
+          <h3 class="mt-3 text-[22px] lg:text-[26px] leading-snug font-normal text-ink">{capstone.supportAsk.heading}</h3>
+          <p class="mt-3 text-[16px] leading-[1.7] text-muted max-w-[640px]">
+            I’m looking for doctors to test it, a medical aid or clinic to pilot it, funding for the wearable hardware, and mentors.
+          </p>
+        </div>
+        <a href={`/projects/${capstone.slug}#support`} class="btn btn-primary self-start md:self-auto">How you can help <Icon name="arrow-right" size={16} /></a>
+      </div>
+    )}
   </section>
 
   <Stats />

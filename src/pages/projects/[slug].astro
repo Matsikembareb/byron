@@ -182,6 +182,25 @@ const schema = {
           </section>
         )}
 
+        {project.supportAsk && (
+          <section id="support" class="mt-14 rounded border border-line p-7 md:p-8 scroll-mt-32" aria-labelledby="ask-h">
+            <h2 id="ask-h" class="text-[22px] font-normal text-ink">{project.supportAsk.heading}</h2>
+            <p class="mt-2 max-w-prose text-[15px] leading-[1.7] text-muted">{project.supportAsk.body}</p>
+            <ul class="mt-6 grid sm:grid-cols-2 gap-x-8 gap-y-5">
+              {project.supportAsk.asks.map((a) => (
+                <li>
+                  <h3 class="text-[16px] font-medium text-ink">{a.h}</h3>
+                  <p class="mt-1 text-[15px] leading-[1.6] text-muted">{a.body}</p>
+                </li>
+              ))}
+            </ul>
+            <p class="mt-7 flex flex-wrap gap-3">
+              <a href="/contact" class="btn btn-primary">Get in touch <Icon name="arrow-right" size={16} /></a>
+              {project.url && <a href={project.url} target="_blank" rel="noopener noreferrer" class="btn btn-outline">Try the live demo <Icon name="arrow-up-right" size={16} /></a>}
+            </p>
+          </section>
+        )}
+
         {project.donate && DONATE_URL && (
           <section class="mt-14 rounded border border-line p-7 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6" aria-labelledby="support-h">
             <div class="max-w-[520px]">
