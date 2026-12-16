@@ -12,7 +12,8 @@ import { PROFILE, PHONE, HOME } from '../data.ts';
 import { SITE_URL } from '../config.ts';
 
 type Proof = { label: string; href: string };
-const services: { id: string; h: string; body: string; proof: Proof[] }[] = [
+type Media = { photos: { src: string; alt: string }[]; video?: { src: string; poster: string; label: string } };
+const services: { id: string; h: string; body: string; proof: Proof[]; media?: Media }[] = [
   {
     id: 'website-design',
     h: 'Website design and development',
@@ -38,6 +39,21 @@ const services: { id: string; h: string; body: string; proof: Proof[] }[] = [
       { label: 'Flask-Setup (open source)', href: '/projects/flask-setup' },
       { label: 'CogniAdapt (FastAPI)', href: '/projects/cogniadapt' },
     ],
+  },
+  {
+    // Byron, 16 Dec 2026. Photos and clip: the Starlink install he did for the school on 14 Dec (kept general).
+    id: 'networking',
+    h: 'Networking, Starlink and IT support',
+    body: 'Starlink installation, from mounting the dish to routing the cable and getting you online. I also run network cabling, set up routers and Wi-Fi, and fix everyday IT problems, for homes, offices, schools and churches in Harare.',
+    proof: [],
+    media: {
+      photos: [
+        { src: '/images/networking/starlink-mount', alt: 'Me kneeling on a Harare rooftop, drilling the wall to fix a Starlink mount' },
+        { src: '/images/networking/starlink-dish', alt: 'A Starlink dish I installed on a pole mount at the edge of a rooftop, over the Harare city centre skyline' },
+        { src: '/images/networking/starlink-install', alt: 'Me crouching beside the rooftop wall with a drill, during a Starlink installation in Harare' },
+      ],
+      video: { src: '/videos/starlink-install.mp4', poster: '/images/networking/starlink-install-poster.webp', label: 'A short clip of me fixing the Starlink mount to the rooftop wall' },
+    },
   },
   {
     id: 'events',
@@ -87,7 +103,7 @@ const schema = {
 
 <Base
   metaTitle="Websites & Software Development in Zimbabwe – Hire Byron"
-  description="Hire Byron Matsikembare, a software and web developer in Harare: website design, custom software and Python apps, for clients in Zimbabwe and remote."
+  description="Hire Byron Matsikembare in Harare: website design, custom software, Python apps, Starlink installation and networking, for clients in Zimbabwe and remote."
   jsonld={schema}
 >
   <PageHeader
@@ -112,6 +128,16 @@ const schema = {
                   </a>
                 ))}
               </p>
+            )}
+            {s.media && (
+              <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {s.media.photos.map((m) => (
+                  <img src={`${m.src}.webp`} srcset={`${m.src}-450.webp 450w, ${m.src}.webp 900w`} sizes="(min-width: 640px) 220px, 50vw" alt={m.alt} width="900" height="1599" loading="lazy" decoding="async" class="w-full aspect-[9/16] object-cover rounded border border-line" />
+                ))}
+                {s.media.video && (
+                  <video src={s.media.video.src} poster={s.media.video.poster} controls muted playsinline preload="none" aria-label={s.media.video.label} class="w-full aspect-[9/16] object-cover rounded border border-line bg-surface"></video>
+                )}
+              </div>
             )}
           </div>
         </li>
