@@ -720,11 +720,11 @@ export const HOME = {
     eyebrow: 'Services',
     // Byron, 16 Dec 2026: the heading should name networking too.
     heading: 'Websites, software, networking and Starlink installation',
-    /** Photo cards above the icon grid, each linking to its section on /services. */
+    /** Byron, 16 Dec 2026: Starlink-only video cards above the icon grid, from the DDS install. */
     featured: [
-      { h: 'Starlink installation', body: 'Dish mounting, cable routing and setup, in Harare.', img: '/images/networking/starlink-mount', alt: 'Me drilling the wall mount for a Starlink dish on a Harare rooftop', href: '/services#networking' },
-      { h: 'Websites the client can update', body: 'Like Word Evangelism Ministries, with its own dashboard.', img: '/images/live/word-evangelism', alt: 'Home page of the Word Evangelism Ministries website I built', href: '/services#website-design' },
-      { h: 'Custom software', body: 'Systems built around how you work, like my HIT 400 project.', img: '/images/projects/hit400/cover', alt: 'Family Risk, my HIT 400 capstone: a family tree rebuilt from medical-aid records', href: '/services#custom-software' },
+      { h: 'Mounting the dish', body: 'Drilling the wall mount on a rooftop in Harare.', video: '/videos/starlink-mounting.mp4', poster: '/images/networking/starlink-mounting-poster.webp', label: 'Me drilling the wall mount for a Starlink dish on a Harare rooftop' },
+      { h: 'Dish up, signal in', body: 'Starlink mounted, aimed and online over the city.', video: '/videos/starlink-dish.mp4', poster: '/images/networking/starlink-dish-poster.webp', label: 'The installed Starlink dish on its mount, with the Harare skyline behind it' },
+      { h: 'Cable run inside', body: 'Routing the network cable through the ceiling to the router.', video: '/videos/starlink-cabling.mp4', poster: '/images/networking/starlink-cabling-poster.webp', label: 'Ceiling tiles lifted and a ladder in the corridor while the Starlink cable is run through the building' },
     ],
     items: [
       { icon: 'globe', h: 'Websites', body: 'Fast, mobile-friendly sites for businesses, ministries and individuals.' },

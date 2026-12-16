@@ -146,12 +146,12 @@ const rows = [
   <!-- Services -->
   <section class="wrap section">
     <SectionHead eyebrow={HOME.services.eyebrow} heading={HOME.services.heading} align="center" maxWidth="820px" />
-    <ul class="mt-12 lg:mt-16 grid md:grid-cols-3 gap-6 lg:gap-8">
+    <ul class="mt-12 lg:mt-16 grid grid-cols-1 sm:grid-cols-3 gap-6 lg:gap-8 max-w-[960px] mx-auto">
       {HOME.services.featured.map((f) => (
         <li>
-          <a href={f.href} class="group block">
-            <div class="aspect-[4/3] overflow-hidden rounded border border-line bg-surface">
-              <img src={`${f.img}.webp`} srcset={f.img.includes('networking') ? `${f.img}-450.webp 450w, ${f.img}.webp 900w` : `${f.img}-600.webp 600w, ${f.img}.webp 1200w`} sizes="(min-width: 768px) 33vw, 100vw" alt={f.alt} width="1200" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+          <a href="/services#networking" class="group block">
+            <div class="aspect-[4/5] overflow-hidden rounded border border-line bg-surface">
+              <video data-autoplay src={f.video} poster={f.poster} muted loop playsinline preload="none" aria-label={f.label} width="360" height="640" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"></video>
             </div>
             <h3 class="mt-4 text-[19px] font-normal text-ink group-hover:text-accent transition-colors">{f.h} <Icon name="arrow-right" size={15} class="inline -mt-0.5" /></h3>
             <p class="mt-1 text-[14px] leading-[1.6] text-muted">{f.body}</p>
@@ -340,5 +340,19 @@ const rows = [
       words[cur].classList.add('is-on');
       setTimeout(() => prev.classList.remove('is-off'), 500);
     }, 2200);
+  }
+
+  {
+    const vids = document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]');
+    if (vids.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) v.play().catch(() => {});
+          else v.pause();
+        }
+      }, { threshold: 0.35 });
+      vids.forEach((v) => io.observe(v));
+    }
   }
 </script>
