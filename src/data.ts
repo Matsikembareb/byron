@@ -688,9 +688,17 @@ export const FOOTER = {
 // ─── Homepage copy (Figma frames 9:77 / 9:351) ───────────────────────────────
 
 export const HOME = {
-  eyebrow: 'Byron Matsikembare · Python full-stack developer',
-  headline: 'I build minimal, functional web apps with Python and React, for',
+  // Byron, 16 Dec 2026: asked for a better headline that covers more than web apps.
+  eyebrow: 'Byron Matsikembare · Developer · POTRAZ National CTF champion 2026',
+  headline: 'I build web apps, websites and networks that solve',
   headlineEmphasis: 'real problems in Zimbabwe',
+  /** Hero photo (Byron, 16 Dec 2026: "a picture of me with a trophy"). */
+  heroImage: {
+    src: '/images/hero-trophy',
+    alt: 'Me (left) on stage with our captain Percy Magombedze, holding the POTRAZ National Capture the Flag first-place trophy',
+    caption: '1st of 20 teams, POTRAZ National CTF, Dec 2026',
+    href: '/blog/potraz-ctf-first-place',
+  },
   /** Not in the Figma frame: added because the current role must appear in the hero. */
   currentRole: "IT systems developer at Die Deutsche Schule Harare, where I build custom software for the school.",
   availability: 'Open to roles in Zimbabwe & remote, freelance work & partners',
@@ -704,7 +712,14 @@ export const HOME = {
   // Byron, 10 Nov 2026: the services he offers, plus his goal of starting a company.
   services: {
     eyebrow: 'Services',
-    heading: 'From a wedding invite to custom software',
+    // Byron, 16 Dec 2026: the heading should name networking too.
+    heading: 'Websites, software, networking and Starlink installation',
+    /** Photo cards above the icon grid, each linking to its section on /services. */
+    featured: [
+      { h: 'Starlink installation', body: 'Dish mounting, cable routing and setup, in Harare.', img: '/images/networking/starlink-mount', alt: 'Me drilling the wall mount for a Starlink dish on a Harare rooftop', href: '/services#networking' },
+      { h: 'Websites the client can update', body: 'Like Word Evangelism Ministries, with its own dashboard.', img: '/images/live/word-evangelism', alt: 'Home page of the Word Evangelism Ministries website I built', href: '/services#website-design' },
+      { h: 'Custom software', body: 'Systems built around how you work, like my HIT 400 project.', img: '/images/projects/hit400/cover', alt: 'Family Risk, my HIT 400 capstone: a family tree rebuilt from medical-aid records', href: '/services#custom-software' },
+    ],
     items: [
       { icon: 'globe', h: 'Websites', body: 'Fast, mobile-friendly sites for businesses, ministries and individuals.' },
       { icon: 'blocks', h: 'Custom software', body: 'Web apps built around how you already work, like the software I build for a school.' },

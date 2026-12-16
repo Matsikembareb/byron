@@ -52,28 +52,47 @@ const rows = [
 
 <Base metaTitle={SITE.title} description={SITE.description}>
   <!-- Hero -->
-  <section class="wrap pt-14 pb-16 lg:pt-[112px] lg:pb-[88px]">
-    <div class="relative lg:pl-[70px]">
+  <section class="wrap pt-14 pb-16 lg:pt-[96px] lg:pb-[80px]">
+    <div class="relative grid lg:grid-cols-[minmax(0,1fr)_340px] xl:grid-cols-[minmax(0,1fr)_380px] gap-12 lg:gap-16 items-center lg:pl-[70px]">
       <Icon name="arrow-down" size={22} class="hidden lg:block absolute left-0 top-8 text-muted" />
-      <!-- One H1 holding the name and the pitch, so a search for the name lands here first. -->
-      <h1>
-        <span class="eyebrow block">{HOME.eyebrow}</span>
-        <span class="block mt-6 lg:mt-9 max-w-[1020px] text-[40px] leading-[1.18] sm:text-[52px] lg:text-[64px] font-normal tracking-[-0.01em] text-ink">
-          {HOME.headline}{' '}
-          <span class="text-accent underline decoration-[3px] underline-offset-[6px] lg:underline-offset-[10px]">{HOME.headlineEmphasis}</span>.
-        </span>
-      </h1>
-      <p class="mt-6 max-w-[640px] text-[17px] leading-[1.7] text-muted">{HOME.currentRole}</p>
-      <div class="mt-9 flex flex-wrap items-center gap-4">
-        <a href="/contact" class="inline-flex items-center gap-2.5 rounded bg-surface px-4 py-2.5 text-[14px] text-ink hover:text-accent transition-colors">
-          <span class="w-2 h-2 rounded-full bg-[var(--ok)]" aria-hidden="true"></span>
-          {HOME.availability}
-          <Icon name="arrow-right" size={14} />
-        </a>
-        {hasCv && (
-          <a href={HOME.cvPath} class="btn btn-outline" download>Download CV</a>
-        )}
+      <div>
+        <!-- One H1 holding the name and the pitch, so a search for the name lands here first. -->
+        <h1>
+          <span class="eyebrow block">{HOME.eyebrow}</span>
+          <span class="block mt-6 lg:mt-9 max-w-[900px] text-[40px] leading-[1.18] sm:text-[52px] lg:text-[56px] xl:text-[62px] font-normal tracking-[-0.01em] text-ink">
+            {HOME.headline}{' '}
+            <span class="text-accent underline decoration-[3px] underline-offset-[6px] lg:underline-offset-[10px]">{HOME.headlineEmphasis}</span>.
+          </span>
+        </h1>
+        <p class="mt-6 max-w-[640px] text-[17px] leading-[1.7] text-muted">{HOME.currentRole}</p>
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a href="/contact" class="inline-flex items-center gap-2.5 rounded bg-surface px-4 py-2.5 text-[14px] text-ink hover:text-accent transition-colors">
+            <span class="w-2 h-2 rounded-full bg-[var(--ok)]" aria-hidden="true"></span>
+            {HOME.availability}
+            <Icon name="arrow-right" size={14} />
+          </a>
+          {hasCv && (
+            <a href={HOME.cvPath} class="btn btn-outline" download>Download CV</a>
+          )}
+        </div>
       </div>
+      <figure class="max-w-[380px] w-full justify-self-center lg:justify-self-end">
+        <a href={HOME.heroImage.href} class="group block overflow-hidden rounded border border-line bg-surface">
+          <img
+            src={`${HOME.heroImage.src}.webp`}
+            srcset={`${HOME.heroImage.src}-380.webp 380w, ${HOME.heroImage.src}.webp 760w`}
+            sizes="(min-width: 1280px) 380px, (min-width: 1024px) 340px, 90vw"
+            alt={HOME.heroImage.alt}
+            width="760"
+            height="1000"
+            fetchpriority="high"
+            class="w-full h-auto transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+          />
+        </a>
+        <figcaption class="mt-3 flex items-center gap-2 text-[14px] text-muted">
+          <Icon name="star" size={14} class="text-accent" /> {HOME.heroImage.caption}
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -101,8 +120,21 @@ const rows = [
 
   <!-- Services -->
   <section class="wrap section">
-    <SectionHead eyebrow={HOME.services.eyebrow} heading={HOME.services.heading} align="center" maxWidth="720px" />
-    <ul class="mt-12 lg:mt-16 grid sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-line">
+    <SectionHead eyebrow={HOME.services.eyebrow} heading={HOME.services.heading} align="center" maxWidth="820px" />
+    <ul class="mt-12 lg:mt-16 grid md:grid-cols-3 gap-6 lg:gap-8">
+      {HOME.services.featured.map((f) => (
+        <li>
+          <a href={f.href} class="group block">
+            <div class="aspect-[4/3] overflow-hidden rounded border border-line bg-surface">
+              <img src={`${f.img}.webp`} srcset={f.img.includes('networking') ? `${f.img}-450.webp 450w, ${f.img}.webp 900w` : `${f.img}-600.webp 600w, ${f.img}.webp 1200w`} sizes="(min-width: 768px) 33vw, 100vw" alt={f.alt} width="1200" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]" />
+            </div>
+            <h3 class="mt-4 text-[19px] font-normal text-ink group-hover:text-accent transition-colors">{f.h} <Icon name="arrow-right" size={15} class="inline -mt-0.5" /></h3>
+            <p class="mt-1 text-[14px] leading-[1.6] text-muted">{f.body}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <ul class="mt-10 lg:mt-12 grid sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-line">
       {HOME.services.items.map((s) => (
         <li class="flex flex-col items-center text-center border-r border-b border-line px-8 py-10 lg:min-h-[250px]">
           <Icon name={s.icon} size={40} class="text-ink" />
@@ -112,6 +144,9 @@ const rows = [
       ))}
     </ul>
     <p class="mt-10 text-center">
+      <a href="/services#networking" class="link-arrow">need Starlink installed or a network set up? <Icon name="arrow-right" size={14} /></a>
+    </p>
+    <p class="mt-3 text-center">
       <a href="/services" class="link-arrow">how I work, what I build and how to hire me <Icon name="arrow-right" size={14} /></a>
     </p>
   </section>
