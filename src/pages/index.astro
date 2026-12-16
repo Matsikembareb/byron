@@ -101,6 +101,22 @@ const rows = [
     </div>
   </section>
 
+  <!-- Byron, 16 Dec 2026: the HIT 400 support ask, right under the hero. -->
+  {capstone?.supportAsk && (
+    <section class="wrap pb-16 lg:pb-20" aria-label="Help with my HIT 400 project">
+        <div class="rounded border border-line p-7 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
+          <div>
+            <p class="eyebrow">My HIT 400 capstone needs you</p>
+            <h2 class="mt-3 text-[22px] lg:text-[26px] leading-snug font-normal text-ink">{capstone.supportAsk.heading}</h2>
+            <p class="mt-3 text-[16px] leading-[1.7] text-muted max-w-[640px]">
+              I’m looking for doctors to test it, a medical aid or clinic to pilot it, funding for the wearable hardware, and mentors.
+            </p>
+          </div>
+          <a href={`/projects/${capstone.slug}#support`} class="btn btn-primary self-start md:self-auto">How you can help <Icon name="arrow-right" size={16} /></a>
+        </div>
+    </section>
+  )}
+
   <!-- Live systems strip (full width): four tiles across on a laptop, two on a tablet, one and a
        bit on a phone. Tiles that don't fit slide in: swipe or arrows, plus a slow auto-advance. -->
   <section aria-labelledby="live-h" data-live>
@@ -162,18 +178,6 @@ const rows = [
     <div class="mt-12 lg:mt-16 grid md:grid-cols-2 gap-x-10 gap-y-14 lg:gap-y-16">
       {selected.map((p) => <WorkTile project={p} />)}
     </div>
-    {capstone?.supportAsk && (
-      <div class="mt-14 lg:mt-20 rounded border border-line p-7 md:p-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-10 items-center">
-        <div>
-          <p class="eyebrow">My HIT 400 capstone needs you</p>
-          <h3 class="mt-3 text-[22px] lg:text-[26px] leading-snug font-normal text-ink">{capstone.supportAsk.heading}</h3>
-          <p class="mt-3 text-[16px] leading-[1.7] text-muted max-w-[640px]">
-            I’m looking for doctors to test it, a medical aid or clinic to pilot it, funding for the wearable hardware, and mentors.
-          </p>
-        </div>
-        <a href={`/projects/${capstone.slug}#support`} class="btn btn-primary self-start md:self-auto">How you can help <Icon name="arrow-right" size={16} /></a>
-      </div>
-    )}
   </section>
 
   <Stats />

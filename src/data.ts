@@ -700,7 +700,8 @@ export const HOME = {
   /** Hero photo (Byron, 16 Dec 2026: "a picture of me with a trophy"). */
   heroImage: {
     src: '/images/hero-trophy',
-    alt: 'Me (left) on stage with our captain Percy Magombedze, holding the POTRAZ National Capture the Flag first-place trophy',
+    // Byron's own photo from the night of the final (WhatsApp, 1 Dec 2026).
+    alt: 'Me smiling with the POTRAZ National Capture the Flag first-place trophy and my finalist lanyard, at the venue after the final',
     caption: '1st of 20 teams, POTRAZ National CTF, Dec 2026',
     href: '/blog/potraz-ctf-first-place',
   },
