@@ -81,6 +81,8 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
+      // Server-rendered pages aren't found by the sitemap on their own.
+      customPages: [`${SITE_URL.replace(/\/$/, '')}/opportunities`, `${SITE_URL.replace(/\/$/, '')}/projects/pa-engine`],
       filter: (page) => !/\/(cv|review|admin\/reviews)\/?$/.test(page),
       serialize(item) {
         const path = new URL(item.url).pathname.replace(/\/$/, '');

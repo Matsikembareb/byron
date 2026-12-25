@@ -1,0 +1,79 @@
+---
+/**
+ * Daily columns (one series): listings checked each day. HTML/CSS so the text stays readable on a
+ * phone; one tooltip per day on a full-height hit area; recessive grid; table view underneath.
+ */
+import { niceDate } from '../../lib/paEngine.ts';
+
+interface Props {
+  days: { day: string; value: number; failed: number }[];
+  caption: string;
+  unit: string;
+}
+const { days, caption, unit } = Astro.props;
+const rawMax = Math.max(1, ...days.map((d) => d.value));
+const step = 10 ** Math.floor(Math.log10(rawMax));
+const max = Math.ceil(rawMax / step) * step;
+const fmt = new Intl.NumberFormat('en-GB');
+const labelEvery = Math.max(1, Math.ceil(days.length / 6));
+const short = (iso: string) => niceDate(iso, false).replace(/^\w+ /, '');
+---
+<figure class="viz">
+  <figcaption class="eyebrow">{caption}</figcaption>
+  {days.length === 0 ? (
+    <p class="mt-4 text-[15px] text-muted">The first daily run hasn't reported yet.</p>
+  ) : (
+    <>
+      <div class="mt-5 flex gap-3">
+        <div class="axis flex flex-col justify-between text-right" aria-hidden="true">
+          <span>{fmt.format(max)}</span><span>{fmt.format(max / 2)}</span><span>0</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <ol class="plot" role="list" aria-label={`${caption}, ${days.length} day(s)`}>
+            {days.map((d) => (
+              <li class="col" title={`${niceDate(d.day)}: ${fmt.format(d.value)} ${unit}${d.failed ? `, ${d.failed} source(s) failed` : ''}`}>
+                <span class="bar" style={`height:${(d.value / max) * 100}%`}></span>
+                <span class="sr-only">{niceDate(d.day)}: {fmt.format(d.value)} {unit}{d.failed ? `, ${d.failed} source(s) failed` : ''}</span>
+              </li>
+            ))}
+          </ol>
+          <ol class="mt-1.5 flex" aria-hidden="true">
+            {days.map((d, i) => (
+              <li class="flex-1 min-w-0 text-center axis relative">
+                {(i % labelEvery === 0 || i === days.length - 1) && <span class="whitespace-nowrap">{days.length === 1 ? niceDate(d.day, false) : short(d.day)}</span>}
+                {d.failed > 0 && <span class="dot absolute left-1/2 -translate-x-1/2 -top-1"></span>}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+      {days.some((d) => d.failed) && <p class="mt-2 text-[13px] text-muted"><span class="dot" aria-hidden="true"></span> a source failed that day</p>}
+      <details class="mt-3 text-[14px] text-muted">
+        <summary class="cursor-pointer">Show as a table</summary>
+        <table class="mt-3 w-full max-w-md text-left">
+          <thead><tr><th class="py-1 font-medium">Day</th><th class="py-1 font-medium text-right">Listings</th><th class="py-1 font-medium text-right">Failed sources</th></tr></thead>
+          <tbody>
+            {days.map((d) => (
+              <tr class="border-t border-line"><td class="py-1">{niceDate(d.day)}</td><td class="py-1 text-right tabular-nums">{fmt.format(d.value)}</td><td class="py-1 text-right tabular-nums">{d.failed}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
+    </>
+  )}
+</figure>
+
+<style>
+  .axis { color: var(--muted); font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums; }
+  .plot {
+    display: flex; align-items: flex-end; gap: 2px; height: 180px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(var(--border), var(--border)) 0 0 / 100% 1px no-repeat,
+                linear-gradient(var(--border), var(--border)) 0 50% / 100% 1px no-repeat;
+  }
+  .col { flex: 1 1 0; min-width: 0; height: 100%; display: flex; align-items: flex-end; justify-content: center; }
+  .bar { display: block; width: 100%; max-width: 28px; min-height: 1px; background: var(--accent-fill); border-radius: 4px 4px 0 0; transition: opacity 0.15s; }
+  .plot:hover .col:not(:hover) .bar { opacity: 0.45; }
+  .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #d97706; vertical-align: middle; margin-right: 4px; }
+  @media (forced-colors: active) { .bar { background: CanvasText; } }
+</style>

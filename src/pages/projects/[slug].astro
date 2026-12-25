@@ -10,7 +10,7 @@ import { DONATE_URL, SITE_URL } from '../../config.ts';
 import { LINKEDIN_POSTS } from '../../data/linkedin.ts';
 
 export function getStaticPaths() {
-  return PROJECTS.filter((p) => p.caseStudy).map((p) => ({
+  return PROJECTS.filter((p) => p.caseStudy && !p.livePage).map((p) => ({
     params: { slug: p.slug },
     props: { project: p },
   }));

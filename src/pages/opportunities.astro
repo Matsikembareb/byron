@@ -1,0 +1,145 @@
+---
+/**
+ * Upcoming CTFs, hackathons and competitions open to students in Zimbabwe. Rendered per request from
+ * the public file pa-engine publishes each morning (see src/lib/paEngine.ts), cached at the edge.
+ */
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { SITE_URL } from '../config.ts';
+import { getPublicData, TYPE_LABELS, TAG_LABELS, label, niceDate, daysUntil, hararetoday, type Opportunity } from '../lib/paEngine.ts';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
+
+const data = await getPublicData();
+const today = hararetoday();
+const all = data?.opportunities ?? [];
+const types = [...new Set(all.map((o) => o.type))].sort((a, b) => label(TYPE_LABELS, a).localeCompare(label(TYPE_LABELS, b)));
+const wanted = Astro.url.searchParams.get('type') ?? '';
+const type = types.includes(wanted) ? wanted : '';
+const shown = type ? all.filter((o) => o.type === type) : all;
+
+function when(o: Opportunity): { text: string; soon: boolean } {
+  if (o.deadline) {
+    const n = daysUntil(o.deadline, today);
+    const left = n === 0 ? 'closes today' : n === 1 ? '1 day left' : n !== null ? `${n} days left` : '';
+    return { text: `Register by ${niceDate(o.deadline)}${left ? ` · ${left}` : ''}`, soon: n !== null && n <= 7 };
+  }
+  if (o.start) return { text: `Starts ${niceDate(o.start)}${o.end && o.end !== o.start ? `, ends ${niceDate(o.end)}` : ''}`, soon: false };
+  if (o.end) return { text: `Runs until ${niceDate(o.end)}`, soon: (daysUntil(o.end, today) ?? 99) <= 7 };
+  return { text: 'Dates on the organiser’s page', soon: false };
+}
+const where = (o: Opportunity) =>
+  o.format === 'online' ? 'Online' : [o.format === 'in-person' ? 'In person' : o.format, o.location].filter((x) => x && x !== 'unknown').join(' · ') || 'See page';
+
+/** Organisers paste long, markdown-ish prize text: keep the first ~110 readable characters. */
+const short = (t: string, n = 110) => {
+  const c = t.replace(/[*#_`>]+/g, '').replace(/\s+/g, ' ').trim();
+  return c.length > n ? `${c.slice(0, n).replace(/\s+\S*$/, '')}…` : c;
+};
+const pageUrl = new URL('/opportunities', SITE_URL).href;
+const schema = data && all.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Upcoming CTFs, hackathons and competitions for students in Zimbabwe',
+      url: pageUrl,
+      numberOfItems: all.length,
+      itemListElement: all.slice(0, 50).map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: o.title, url: o.url })),
+    }
+  : undefined;
+const updated = data?.generated_at ? niceDate(data.generated_at.slice(0, 10)) : '';
+---
+
+<Base
+  metaTitle="CTFs, Hackathons & Tech Competitions for Students in Zimbabwe"
+  description="Upcoming CTFs, hackathons, data-science and innovation competitions that students in Zimbabwe can enter: online or local, no entry fees, updated every morning."
+  noindex={!data || all.length === 0}
+  jsonld={schema}
+>
+  <PageHeader
+    eyebrow="Opportunities"
+    title="CTFs, hackathons and competitions you can enter from Zimbabwe"
+    subtitle="Online, or in person in Zimbabwe. Open to students, no entry fees. My bot checks CTFtime, Devpost, MLH, Zindi, Imagine Cup and local tech news every morning and lists what’s still open."
+  />
+
+  <section class="wrap pb-20">
+    {!data ? (
+      <div class="rounded border border-line p-7 md:p-8 max-w-[720px]">
+        <h2 class="text-[22px] font-normal text-ink">The list appears after the first daily run</h2>
+        <p class="mt-2 text-[15px] leading-[1.7] text-muted">
+          It’s filled in automatically each morning. Check back soon, or see <a href="/projects/pa-engine" class="text-accent underline underline-offset-4">how it works</a>.
+        </p>
+      </div>
+    ) : (
+      <>
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <nav aria-label="Filter by type" class="flex flex-wrap gap-2">
+            <a href="/opportunities" class:list={['chip', !type && 'chip-on']} aria-current={!type ? 'page' : undefined}>All <span class="tabular-nums">{all.length}</span></a>
+            {types.map((t) => (
+              <a href={`/opportunities?type=${encodeURIComponent(t)}`} class:list={['chip', type === t && 'chip-on']} aria-current={type === t ? 'page' : undefined}>
+                {label(TYPE_LABELS, t)} <span class="tabular-nums">{all.filter((o) => o.type === t).length}</span>
+              </a>
+            ))}
+          </nav>
+          {updated && <p class="text-[14px] text-muted">Updated {updated}</p>}
+        </div>
+
+        {shown.length === 0 ? (
+          <p class="mt-10 text-[16px] text-muted">Nothing open right now. New ones are added every morning.</p>
+        ) : (
+          <ul class="mt-8 grid md:grid-cols-2 gap-5" role="list">
+            {shown.map((o) => {
+              const w = when(o);
+              return (
+                <li class="rounded border border-line p-6 flex flex-col">
+                  <p class="eyebrow">{label(TYPE_LABELS, o.type)} · {where(o)}</p>
+                  <h2 class="mt-3 text-[19px] leading-snug text-ink">
+                    <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" class="hover:text-accent">{o.title}</a>
+                  </h2>
+                  {o.organiser && <p class="mt-1 text-[14px] text-muted">by {o.organiser}</p>}
+                  <p class:list={['mt-4 text-[15px]', w.soon ? 'text-ink font-medium' : 'text-ink']}>
+                    {w.soon && <span class="soon" aria-hidden="true"></span>}{w.text}
+                  </p>
+                  <dl class="mt-3 space-y-1 text-[14px] text-muted">
+                    {o.prize && <div><dt class="inline">Prizes: </dt><dd class="inline">{short(o.prize)}</dd></div>}
+                    {o.team_size && <div><dt class="inline">Team: </dt><dd class="inline">{o.team_size}</dd></div>}
+                    {o.eligibility && o.eligibility !== 'check page' && <div><dt class="inline">Who can enter: </dt><dd class="inline">{short(o.eligibility, 140)}</dd></div>}
+                  </dl>
+                  <div class="mt-auto pt-5 flex flex-wrap items-center justify-between gap-3">
+                    <span class="flex flex-wrap gap-1.5">
+                      {o.tags.map((t) => <span class="tag">{label(TAG_LABELS, t)}</span>)}
+                    </span>
+                    <a href={o.url} target="_blank" rel="noopener noreferrer nofollow" class="link-arrow">details <Icon name="arrow-up-right" size={14} /><span class="sr-only"> for {o.title}</span></a>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        <div class="mt-14 pt-8 border-t border-line max-w-prose space-y-3 text-[15px] leading-[1.7] text-muted">
+          <p>
+            Collected automatically by <a href="/projects/pa-engine" class="text-accent underline underline-offset-4">pa-engine</a>, a bot I built. I’m not
+            connected to any organiser: always check the rules and dates on the event’s own page before you register.
+          </p>
+          <p>Know a competition that should be here? <a href="/contact" class="text-accent underline underline-offset-4">Tell me</a>.</p>
+        </div>
+      </>
+    )}
+  </section>
+</Base>
+
+<style>
+  .chip {
+    display: inline-flex; gap: 0.4rem; align-items: center;
+    padding: 0.4rem 0.85rem; border: 1px solid var(--border); border-radius: 999px;
+    font-size: 14px; color: var(--muted);
+  }
+  .chip:hover { color: var(--text); }
+  .chip-on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+  .chip-on:hover { color: var(--on-accent); }
+  .tag { font-size: 12px; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--surface); color: var(--muted); }
+  .soon { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #d97706; margin-right: 6px; vertical-align: middle; }
+</style>
