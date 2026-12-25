@@ -98,6 +98,8 @@ export interface Project {
   topics?: string[];
   blocks: { h: string; body: string }[];
   relatedPost?: string;
+  /** Has its own server-rendered page in src/pages/projects/ (live data), so [slug].astro skips it. */
+  livePage?: boolean;
 }
 
 export const PROJECTS: Project[] = [
@@ -424,6 +426,50 @@ export const PROJECTS: Project[] = [
       {
         h: 'How it’s built',
         body: 'Next.js and Payload CMS in one app, with PostgreSQL on Neon, images on Vercel Blob storage, and Tailwind CSS, hosted on Vercel at wordevangelism.org.zw. Unit, API and browser tests run with Vitest and Playwright. I set up the sitemap and structured data, and added the site to Google Search Console and Bing. I look after the hosting, updates and fixes.',
+      },
+    ],
+  },
+  {
+    slug: 'pa-engine',
+    title: 'pa-engine',
+    h1: 'pa-engine: a personal-assistant bot that runs itself every morning',
+    tagline: 'Job leads, competitions, deadlines, tasks and a daily briefing, collected while I sleep',
+    summary:
+      'A Python bot that checks Zimbabwean job boards and competition sites every morning, files what fits into a Google Sheet, keeps a deadlines calendar, syncs my to-dos and emails me one digest.',
+    metaTitle: 'pa-engine: Personal-Assistant Automation in Python – Case Study',
+    metaDescription:
+      'How I built pa-engine: a tested Python bot that scrapes job boards and CTF and hackathon listings daily, with Google Sheets, Calendar and Gmail, and live stats.',
+    topics: [
+      'web scraping', 'automation', 'GitHub Actions', 'Google Sheets API', 'Google Calendar API', 'Gmail API',
+      'OAuth 2.0', 'CTF', 'hackathons', 'Zimbabwe jobs', 'Python', 'least privilege',
+    ],
+    accent: '#1e3a8a',
+    tileKind: 'Automation',
+    tileMeta: 'Python · GitHub Actions · Google APIs',
+    status: 'Running daily',
+    period: 'Dec 2026 – present',
+    featured: false,
+    caseStudy: true,
+    livePage: true,
+    role: 'Sole author',
+    stack: ['Python', 'SQLite', 'GitHub Actions', 'Google APIs', 'pytest'],
+    cvLine: 'Personal-assistant bot: daily job and competition scraping, Google Sheets/Calendar/Gmail with least-privilege OAuth, 390+ offline tests.',
+    blocks: [
+      {
+        h: 'The problem',
+        body: 'Job adverts in Zimbabwe are spread over several boards, and student competitions, hackathons and CTFs over a dozen more sites. Checking them by hand every day took time I didn’t have, and I still missed closing dates.',
+      },
+      {
+        h: 'What it does',
+        body: 'Every morning at about 06:05 Harare time, GitHub Actions runs it. It reads each source, preferring official APIs and feeds over HTML and respecting robots.txt. It drops duplicates, closed adverts, entry fees and events I can’t enter, then appends what’s left to a Google Sheet. It keeps one all-day calendar event per deadline, with reminders, adds calendar to-dos to my task list and emails me one plain-text digest.',
+      },
+      {
+        h: 'Built to be trusted',
+        body: 'It can only write where I said it may: new rows in four sheet tabs, its own “PA deadlines” calendar and one email a day to me. Google enforces that, because it asks for the narrowest permissions there are: it can’t touch my main calendar or email anyone else. Each source is isolated, so one broken site can’t stop the others, and a health check flags any source that keeps failing.',
+      },
+      {
+        h: 'Tested without the internet',
+        body: 'Every source has saved sample pages, and every Google API is faked in the tests, so the 390-plus tests run offline in seconds. Independent reviews of each module caught real bugs before they shipped, like a renamed sheet column that would have wiped every reminder.',
       },
     ],
   },

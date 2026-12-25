@@ -1,0 +1,53 @@
+---
+/** Horizontal bars, one series, values labelled. HTML so it reflows on phones; site accent colour. */
+interface Props {
+  rows: { label: string; value: number; note?: string }[];
+  /** Read out by screen readers and shown in each bar's tooltip, e.g. "listings". */
+  unit: string;
+  caption: string;
+}
+const { rows, unit, caption } = Astro.props;
+const max = Math.max(1, ...rows.map((r) => r.value));
+const fmt = new Intl.NumberFormat('en-GB');
+---
+<figure class="viz">
+  <figcaption class="eyebrow">{caption}</figcaption>
+  {rows.length === 0 ? (
+    <p class="mt-4 text-[15px] text-muted">Nothing yet.</p>
+  ) : (
+    <ul class="mt-5 space-y-3" role="list">
+      {rows.map((r) => (
+        <li class="hbar" title={`${r.label}: ${fmt.format(r.value)} ${unit}${r.note ? ` (${r.note})` : ''}`}>
+          <span class="text-[14px] text-ink leading-tight">{r.label}</span>
+          <span class="hbar-track" aria-hidden="true">
+            <span class="hbar-fill" style={`width:${Math.max(1.5, (r.value / max) * 100)}%`}></span>
+          </span>
+          <span class="text-[14px] tabular-nums text-muted text-right">{fmt.format(r.value)}<span class="sr-only"> {unit}</span></span>
+        </li>
+      ))}
+    </ul>
+  )}
+</figure>
+
+<style>
+  .hbar {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) 3.5rem;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .hbar-track { display: block; height: 12px; }
+  .hbar-fill {
+    display: block;
+    height: 100%;
+    background: var(--accent-fill);
+    border-radius: 0 4px 4px 0;
+    transition: opacity 0.15s;
+  }
+  ul:hover .hbar:not(:hover) .hbar-fill { opacity: 0.45; }
+  @media (max-width: 480px) {
+    .hbar { grid-template-columns: minmax(0, 1fr) 3rem; row-gap: 0.35rem; }
+    .hbar-track { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (forced-colors: active) { .hbar-fill { background: CanvasText; } }
+</style>

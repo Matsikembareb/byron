@@ -1,0 +1,224 @@
+---
+/**
+ * pa-engine case study with live numbers. Server-rendered (not prebuilt like the other case studies)
+ * so the charts follow the public file the bot publishes each morning. Cached at the edge.
+ */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import HBars from '../../components/viz/HBars.astro';
+import DayColumns from '../../components/viz/DayColumns.astro';
+import { PROJECTS, PROFILE } from '../../data.ts';
+import { SITE_URL } from '../../config.ts';
+import {
+  getPublicData, TYPE_LABELS, SOURCE_LABELS, REASON_LABELS, label, niceDate, hararetoday, sumBy,
+} from '../../lib/paEngine.ts';
+
+export const prerender = false;
+Astro.response.headers.set('Cache-Control', 'public, max-age=0, s-maxage=1800, stale-while-revalidate=86400');
+
+const project = PROJECTS.find((p) => p.slug === 'pa-engine')!;
+const data = await getPublicData();
+
+const today = hararetoday();
+const since30 = new Date(Date.parse(today) - 29 * 86_400_000).toISOString().slice(0, 10);
+const daily = (data?.daily ?? []).filter((d) => d.module === 'jobs' || d.module === 'comps');
+const last30 = daily.filter((d) => d.day >= since30);
+
+const byDay = [...sumBy(daily, (d) => d.day, (d) => d.scanned)].sort(([a], [b]) => a.localeCompare(b));
+const failedByDay = sumBy(daily, (d) => d.day, (d) => (d.ok ? 0 : 1));
+const days = byDay.map(([day, value]) => ({ day, value, failed: failedByDay.get(day) ?? 0 }));
+
+const reasons = new Map<string, number>();
+for (const d of last30) for (const [k, v] of Object.entries(d.rejected)) reasons.set(k, (reasons.get(k) ?? 0) + v);
+const reasonRows = [...reasons].sort((a, b) => b[1] - a[1]).map(([k, v]) => ({ label: label(REASON_LABELS, k), value: v }));
+
+const perSource = [...sumBy(last30, (d) => d.source, (d) => d.scanned)].sort((a, b) => b[1] - a[1]);
+const keptBySource = sumBy(last30, (d) => d.source, (d) => d.kept);
+const sourceRows = perSource.map(([s, v]) => ({ label: label(SOURCE_LABELS, s), value: v, note: `${keptBySource.get(s) ?? 0} kept` }));
+
+const typeRows = [...sumBy(data?.opportunities ?? [], (o) => o.type, () => 1)]
+  .sort((a, b) => b[1] - a[1]).map(([t, v]) => ({ label: label(TYPE_LABELS, t), value: v }));
+
+const scanned30 = last30.reduce((n, d) => n + d.scanned, 0);
+const kept30 = last30.reduce((n, d) => n + d.kept, 0);
+const watched = (data?.sources ?? []).filter((s) => s.module === 'jobs' || s.module === 'comps');
+const fmt = new Intl.NumberFormat('en-GB');
+const stats = data
+  ? [
+      { value: fmt.format(data.totals.opportunities_open), label: 'competitions open now', href: '/opportunities' },
+      { value: fmt.format(watched.length), label: 'sources checked daily' },
+      { value: fmt.format(scanned30), label: 'listings read, last 30 days' },
+      { value: fmt.format(kept30), label: 'kept as relevant, last 30 days' },
+    ]
+  : [];
+
+const STATUS = {
+  ok: { text: 'Working', cls: 'st-ok', icon: '✓' },
+  failing: { text: 'Failed last run', cls: 'st-warn', icon: '!' },
+  broken: { text: 'Broken', cls: 'st-bad', icon: '✕' },
+} as Record<string, { text: string; cls: string; icon: string }>;
+const lastRun = (iso: string) =>
+  iso ? new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'Africa/Harare' }).format(new Date(iso)) : '';
+
+const facts = [
+  { label: 'Status', value: project.status },
+  { label: 'When', value: project.period },
+  { label: 'Role', value: project.role },
+  { label: 'Stack', value: project.stack.join(' · ') },
+];
+
+const flow = [
+  { h: 'Collect', body: '12 sources: job boards, CTFtime, Devpost, MLH, Zindi, Imagine Cup, Kaggle and local tech news. APIs and feeds first, robots.txt respected.' },
+  { h: 'Filter', body: 'Duplicates, closed adverts, non-IT roles, entry fees and events not open to students in Zimbabwe are dropped, each with a recorded reason.' },
+  { h: 'File', body: 'New rows appended to a Google Sheet (never edited), one calendar event per deadline, calendar to-dos added to my task list.' },
+  { h: 'Brief', body: 'One plain-text email to myself each morning: today, overdue, next 7 days, what’s new and any broken source.' },
+  { h: 'Publish', body: 'A public summary (no personal data) feeds this page and the opportunities list.' },
+];
+
+const pageUrl = new URL('/projects/pa-engine', SITE_URL).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CreativeWork',
+      name: project.title,
+      headline: project.h1,
+      description: project.metaDescription,
+      url: pageUrl,
+      keywords: [...project.stack, ...(project.topics ?? [])].join(', '),
+      about: (project.topics ?? []).map((name) => ({ '@type': 'Thing', name })),
+      creator: { '@id': `${SITE_URL.replace(/\/$/, '')}/#person` },
+      author: { '@type': 'Person', name: PROFILE.name },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: SITE_URL },
+        { '@type': 'ListItem', position: 2, name: 'Projects', item: new URL('/projects', SITE_URL).href },
+        { '@type': 'ListItem', position: 3, name: project.title, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Base metaTitle={project.metaTitle} description={project.metaDescription} jsonld={schema}>
+  <article>
+    <header class="wrap pt-10 lg:pt-16">
+      <a href="/projects" class="link-arrow"><Icon name="arrow-right" size={14} class="rotate-180" /> all projects</a>
+      <div class="mt-10 max-w-[900px]">
+        <p class="eyebrow">{project.status} · {project.period}</p>
+        <h1 class="h-section mt-4">{project.h1}</h1>
+        <p class="mt-5 text-[18px] leading-[1.65] text-muted">{project.tagline}</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/opportunities" class="btn btn-primary">See the opportunities it finds <Icon name="arrow-right" size={16} /></a>
+        </div>
+      </div>
+    </header>
+
+    <section class="wrap mt-12" aria-labelledby="live-h">
+      <div class="rounded border border-line p-6 md:p-10">
+        <div class="flex flex-wrap items-baseline justify-between gap-3">
+          <h2 id="live-h" class="text-[22px] font-normal text-ink">Live from this morning’s run</h2>
+          {data?.generated_at && <p class="text-[14px] text-muted">Updated {lastRun(data.generated_at)} (Harare)</p>}
+        </div>
+        {!data ? (
+          <p class="mt-4 text-[15px] leading-[1.7] text-muted max-w-prose">The live numbers appear here after the bot’s first published run.</p>
+        ) : (
+          <>
+            <dl class="mt-8 grid grid-cols-2 lg:grid-cols-4 gap-6">
+              {stats.map((s) => (
+                <div>
+                  <dd class="text-[36px] md:text-[44px] leading-none text-ink tabular-nums">{s.href ? <a href={s.href} class="hover:text-accent">{s.value}</a> : s.value}</dd>
+                  <dt class="mt-2 text-[14px] text-muted">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <div class="mt-12"><DayColumns days={days} caption="Listings read each day" unit="listings" /></div>
+            <div class="mt-12 grid lg:grid-cols-2 gap-12">
+              <HBars rows={reasonRows} unit="listings" caption="Why listings were set aside (30 days)" />
+              <HBars rows={typeRows} unit="competitions" caption="Open competitions by type" />
+            </div>
+            <div class="mt-12 grid lg:grid-cols-2 gap-12">
+              <HBars rows={sourceRows} unit="listings" caption="Listings read per source (30 days)" />
+              <figure>
+                <figcaption class="eyebrow">Source health</figcaption>
+                <table class="mt-5 w-full text-left text-[14px]">
+                  <thead class="sr-only"><tr><th>Source</th><th>Status</th><th>Last checked</th></tr></thead>
+                  <tbody>
+                    {watched.map((s) => {
+                      const st = STATUS[s.status] ?? STATUS.failing;
+                      return (
+                        <tr class="border-b border-line">
+                          <td class="py-2 text-ink">{label(SOURCE_LABELS, s.source)} <span class="text-muted">· {s.module === 'jobs' ? 'jobs' : 'competitions'}</span></td>
+                          <td class="py-2"><span class:list={['st', st.cls]}><span aria-hidden="true">{st.icon}</span> {st.text}</span></td>
+                          <td class="py-2 text-right text-muted tabular-nums hidden sm:table-cell">{lastRun(s.last_run)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </figure>
+            </div>
+            <p class="mt-10 text-[13px] text-muted max-w-prose">
+              Counts only. Job titles, employers, which ones I applied for, my tasks and my calendar stay private and never leave the bot.
+            </p>
+          </>
+        )}
+      </div>
+    </section>
+
+    <div class="wrap py-14 lg:py-20 grid lg:grid-cols-[300px_minmax(0,1fr)] gap-12 lg:gap-24 items-start">
+      <dl class="border-t border-line lg:sticky lg:top-32">
+        {facts.map((f) => (
+          <div class="py-4 border-b border-line">
+            <dt class="eyebrow">{f.label}</dt>
+            <dd class="mt-1.5 text-[15px] text-ink">{f.value}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <div>
+        <div class="article">
+          {project.blocks.map((b) => (
+            <>
+              <h2>{b.h}</h2>
+              <p>{b.body}</p>
+            </>
+          ))}
+        </div>
+
+        <section class="mt-14" aria-labelledby="flow-h">
+          <h2 id="flow-h" class="eyebrow">How a morning run flows</h2>
+          <ol class="mt-6 grid gap-4">
+            {flow.map((f, i) => (
+              <li class="flex gap-5 rounded border border-line p-5">
+                <span class="shrink-0 w-8 h-8 rounded-full bg-accent-fill text-on-accent flex items-center justify-center text-[14px] tabular-nums">{i + 1}</span>
+                <div>
+                  <h3 class="text-[17px] text-ink">{f.h}</h3>
+                  <p class="mt-1 text-[15px] leading-[1.6] text-muted">{f.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div class="mt-14 pt-8 border-t border-line max-w-prose">
+          <a href="/projects" class="link-arrow">all projects <Icon name="arrow-right" size={14} /></a>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <CtaBand heading="Want something like this built?" body="Need repetitive work automated, or a data pipeline you can trust? I’d love to hear about it." />
+</Base>
+
+<style>
+  .st { display: inline-flex; gap: 0.35rem; align-items: center; font-size: 13px; }
+  .st-ok { color: var(--ok, #16a34a); }
+  .st-warn { color: #b45309; }
+  .st-bad { color: #dc2626; }
+  :global(:root[data-theme='dark']) .st-warn { color: #f59e0b; }
+  :global(:root[data-theme='dark']) .st-bad { color: #f87171; }
+</style>
